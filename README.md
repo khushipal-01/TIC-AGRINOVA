@@ -2,7 +2,6 @@
 
 KhetSaathi is an advanced, AI-powered agricultural tech platform designed specifically for Indian farmers. It bridging the gap between modern technology and traditional farming by providing real-time data, expert consultations, and voice-assisted problem-solving—all accessible in both Hindi and English.
 
-![Hero Banner](https://images.unsplash.com/photo-1592921870789-04563d55041c?w=1200&h=400&fit=crop)
 
 ## 🌟 Key Features
 
@@ -43,7 +42,6 @@ pip install -r requirements.txt
 
 uvicorn main:app --reload
 ```
-*The API should now be running locally on http://localhost:8000*
 
 ### 2. Frontend Setup (React)
 Open a new terminal window, install npm dependencies, and start the Vite dev server:
@@ -52,7 +50,6 @@ Open a new terminal window, install npm dependencies, and start the Vite dev ser
 npm install
 npm run dev
 ```
-*The app is now accessible at http://localhost:5173*
 
 ## 📁 Core Directory Structure
 ```
