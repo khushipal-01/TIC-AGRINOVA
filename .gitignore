@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.vscode
+.DS_Store
+*.log
+__pycache__
+*.pyc
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
