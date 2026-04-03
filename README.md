@@ -32,7 +32,7 @@ KhetSaathi is an AI-powered agriculture assistant designed to help farmers with 
 
 * AI accuracy tracking
 * Prediction analytics
-* Farmer satisfaction score
+* Farmers satisfaction score
 
 ---
 
