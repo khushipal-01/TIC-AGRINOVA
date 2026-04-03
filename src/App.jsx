@@ -6,7 +6,7 @@ import LoginScreen from './screens/LoginScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import VoiceScreen from './screens/VoiceScreen';
 import DiseaseScreen from './screens/DiseaseScreen';
-import FakeProductScreen from './screens/FakeProductScreen';
+import AgronomistScreen from './screens/AgronomistScreen';
 import MandiScreen from './screens/MandiScreen';
 import SchemesScreen from './screens/SchemesScreen';
 import ProfileScreen from './screens/ProfileScreen';
@@ -44,7 +44,7 @@ function App() {
               <Route path="/dashboard" element={<AppLayout><DashboardScreen /></AppLayout>} />
               <Route path="/voice" element={<AppLayout><VoiceScreen /></AppLayout>} />
               <Route path="/disease" element={<AppLayout showNav={false}><DiseaseScreen /></AppLayout>} />
-              <Route path="/fake" element={<AppLayout showNav={false}><FakeProductScreen /></AppLayout>} />
+              <Route path="/agronomist" element={<AppLayout showNav={false}><AgronomistScreen /></AppLayout>} />
               <Route path="/mandi" element={<AppLayout><MandiScreen /></AppLayout>} />
               <Route path="/schemes" element={<AppLayout><SchemesScreen /></AppLayout>} />
               <Route path="/profile" element={<AppLayout><ProfileScreen /></AppLayout>} />

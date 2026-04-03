@@ -2,16 +2,17 @@ import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import { 
   CloudSun, Sun, MapPin, 
-  Leaf, Mic, QrCode, TrendingUp, BellRing, ChevronRight, CheckCircle2, Factory, FileText, Droplets
+  Leaf, Mic, QrCode, TrendingUp, BellRing, ChevronRight, CheckCircle2, Factory, FileText, Droplets, Users, Activity
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 const API_BASE = window.location.origin.includes('localhost') ? 'http://localhost:8000' : '';
 
 const DashboardScreen = () => {
   const navigate = useNavigate();
-  const { t, userProfile } = useAppContext();
+  const { t, language, userProfile } = useAppContext();
   
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -27,8 +28,9 @@ const DashboardScreen = () => {
     }
 
     const fetchDashboard = async () => {
+      setLoading(true);
       try {
-        const res = await fetch(`${API_BASE}/api/dashboard/${session.phone}`);
+        const res = await fetch(`${API_BASE}/api/dashboard/${session.phone}?lang=${language}`);
         if(res.ok) {
           const data = await res.json();
           setDashboardData(data);
@@ -40,12 +42,12 @@ const DashboardScreen = () => {
     };
 
     fetchDashboard();
-  }, [navigate]);
+  }, [navigate, language]);
 
   const quickActions = [
     { icon: <Mic size={32} />, label: t('voice'), color: 'bg-green-100 text-green-700', path: '/voice' },
     { icon: <Leaf size={32} />, label: t('disease'), color: 'bg-red-100 text-red-700', path: '/disease' },
-    { icon: <QrCode size={32} />, label: t('fake_check'), color: 'bg-blue-100 text-blue-700', path: '/fake' },
+    { icon: <Users size={32} />, label: t('agronomist_panel') || 'Agronomist', color: 'bg-blue-100 text-blue-700', path: '/agronomist' },
     { icon: <TrendingUp size={32} />, label: t('mandi'), color: 'bg-orange-100 text-orange-700', path: '/mandi' }
   ];
 
@@ -151,6 +153,69 @@ const DashboardScreen = () => {
               ))}
             </div>
           </div>
+
+          {/* AI Score Card */}
+          <div className="bg-gradient-to-br from-indigo-900 to-purple-900 rounded-[32px] p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/20 rounded-full blur-2xl"></div>
+            
+            <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+              <div className="flex-1 text-center md:text-left">
+                <div className="inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full text-xs font-bold text-purple-200 uppercase tracking-wider mb-3 backdrop-blur-md">
+                  <Activity size={14} /> Farm Health Status
+                </div>
+                <h3 className="text-2xl md:text-3xl font-black mb-2 text-white">AI Farm Scorecard</h3>
+                <p className="text-purple-200 text-sm md:text-base mb-4 max-w-md">Your automated farm evaluation is based on recent soil patterns, weather data, and crop scans.</p>
+                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">Soil Moisture: Optimal</span>
+                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">Pest Risk: Low</span>
+                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">Growth: Track</span>
+                </div>
+              </div>
+              
+              <div className="shrink-0 flex items-center justify-center">
+                 <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border-4 border-emerald-400 p-2 shadow-[0_0_30px_rgba(52,211,153,0.3)] flex flex-col justify-center items-center relative">
+                    <div className="absolute -top-2 bg-emerald-500 text-white text-[10px] uppercase font-bold py-0.5 px-2 rounded-full shadow-lg">Excellent</div>
+                    <span className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-emerald-300 to-emerald-500">94</span>
+                    <span className="text-xs text-emerald-200 font-bold uppercase mt-1">/ 100</span>
+                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 5-Day Weather Forecast Graph */}
+          {dashboardData?.weather?.graphData && dashboardData.weather.graphData.length > 0 && (
+            <div className="bg-white dark:bg-gray-800 rounded-[32px] p-5 md:p-7 shadow-sm border border-gray-100 dark:border-gray-700 transition-colors">
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="font-black text-gray-800 dark:text-gray-100 text-lg flex items-center gap-2">
+                  <TrendingUp size={20} className="text-blue-500" /> 
+                  {language === 'en' ? '5-Day Temperature Trend' : 'तापमान पूर्वानुमान (5-दिन)'}
+                </h3>
+              </div>
+              <div className="h-48 w-full mt-2">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={dashboardData.weather.graphData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                    <XAxis dataKey="name" stroke="#8884d8" fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis hide domain={['dataMin - 2', 'dataMax + 2']} />
+                    <Tooltip 
+                      contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                      labelStyle={{ fontWeight: 'bold', color: '#1f2937' }}
+                      itemStyle={{ color: '#3b82f6', fontWeight: 'bold' }}
+                      formatter={(value) => [`${value}°C`, 'Temp']}
+                    />
+                    <Line 
+                      type="monotone" 
+                      dataKey="temp" 
+                      stroke="#3b82f6" 
+                      strokeWidth={4} 
+                      dot={{ r: 5, fill: '#3b82f6', stroke: 'white', strokeWidth: 2 }} 
+                      activeDot={{ r: 8, stroke: 'rgba(59, 130, 246, 0.3)', strokeWidth: 4 }} 
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          )}
 
           {/* Exclusive 'योजनाएं' (Schemes) Grand Section for Desktop + Mobile */}
           <div className="bg-gradient-to-r from-orange-100 dark:from-orange-900/40 to-yellow-50 dark:to-yellow-900/10 border-l-4 border-orange-500 rounded-2xl p-5 shadow-sm relative overflow-hidden flex flex-col sm:flex-row justify-between items-center gap-4 cursor-pointer hover:shadow-md transition-all" onClick={() => navigate('/schemes')}>

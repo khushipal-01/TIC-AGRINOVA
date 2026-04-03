@@ -11,7 +11,7 @@ const Sidebar = () => {
     { label: t('dashboard'), path: '/dashboard' },
     { label: t('voice_assistant'), path: '/voice' },
     { label: t('crop_disease'), path: '/disease' },
-    { label: t('fake_product'), path: '/fake' },
+    { label: t('agronomist_panel'), path: '/agronomist' },
     { label: t('mandi_prices'), path: '/mandi' },
     { label: t('schemes'), path: '/schemes' },
     { label: t('profile'), path: '/profile' }
