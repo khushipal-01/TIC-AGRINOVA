@@ -1,16 +1,104 @@
-# React + Vite
+# 🌾 KhetSaathi - TIC AGRINOVA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+KhetSaathi is an AI-powered agriculture assistant designed to help farmers with smart decision-making using AI, voice interaction, and crop intelligence.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 🤖 AI Assistant
 
-## React Compiler
+* Voice-based query system
+* Multi-language support
+* Agriculture-specific responses
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🌿 Crop Disease Detection
 
-## Expanding the ESLint configuration
+* Upload crop image
+* AI-based disease prediction
+* Confidence score
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🌦️ Weather Intelligence
+
+* Real-time weather updates
+* Rain alerts
+* Temperature & humidity
+
+### 👨‍🌾 Agronomist Support
+
+* Ask expert questions
+* Upload crop images
+* 24-hour expert validation
+
+### 📊 AI Score Card
+
+* AI accuracy tracking
+* Prediction analytics
+* Farmer satisfaction score
+
+---
+
+## 🛠️ Tech Stack
+
+Frontend:
+
+* React (Vite)
+* Tailwind CSS
+
+Backend:
+
+* FastAPI (Python)
+
+AI:
+
+* TensorFlow
+* Weather API
+
+---
+
+## 📁 Project Structure
+
+```
+khet-sathi/
+│
+├── src/
+├── public/
+├── backend/
+├── package.json
+├── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+### Frontend
+
+```
+npm install
+npm run dev
+```
+
+### Backend
+
+```
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+---
+
+## 👥 Team
+
+##  AGRINOVA Team
+
+---
+
+## 🎯 Project Goal
+
+To build a smart AI-powered agriculture assistant that works for Indian farmers even in low connectivity areas.
+
+---
+
+## 📌 Status
+
+🚧 Currently under development
