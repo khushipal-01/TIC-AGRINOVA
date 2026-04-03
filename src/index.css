@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1A6B3C;
+  --color-secondary: #2D9257;
+  --color-accent: #52C47A;
+  --color-cream: #F5F5EE;
+  --color-card: #EEF4E8;
+  --color-orange: #C4521A;
+  --color-text-dark: #1C2B1A;
+  --color-splash: #1A3D0A;
+}
+
+@layer base {
+  body {
+    background-color: #F5F5EE; /* App background - Cream */
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #1C2B1A;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    @apply transition-colors duration-300;
+  }
+  .dark body {
+    background-color: #030712; /* gray-950 equivalent */
+    color: #F3F4F6; /* gray-100 equivalent */
+  }
+
+  /* Fully responsive container taking up whole screen */
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+}
+
+/* Common container for content to not stretch absurdly far on huge monitors, but wide enough for laptops */
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Page transitions */
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+.fade-exit {
+  opacity: 1;
+}
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
