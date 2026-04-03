@@ -105,7 +105,7 @@ const DashboardScreen = () => {
                   <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm flex items-center gap-1">
                      <MapPin size={12}/> {dashboardData?.weather?.city || 'loading...'}
                   </span>
-                  <span className="font-bold text-sm bg-black/20 px-3 py-1 rounded-full">मौसम का पूर्वानुमान</span>
+                  <span className="font-bold text-sm bg-black/20 px-3 py-1 rounded-full">{t('weather_forecast')}</span>
                 </div>
                 
                 <div className="flex justify-between items-center">
@@ -136,7 +136,7 @@ const DashboardScreen = () => {
           {/* Quick Actions Grid (Changes columns based on screen size) */}
           <div>
             <h3 className="font-black text-gray-800 dark:text-gray-100 text-lg mb-3 px-2 flex items-center gap-2">
-              <Factory size={20} className="text-primary dark:text-accent"/> त्वरित सेवाएं
+              <Factory size={20} className="text-primary dark:text-accent"/> {t('quick_services')}
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {quickActions.map((action, i) => (
@@ -162,20 +162,20 @@ const DashboardScreen = () => {
             <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
               <div className="flex-1 text-center md:text-left">
                 <div className="inline-flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full text-xs font-bold text-purple-200 uppercase tracking-wider mb-3 backdrop-blur-md">
-                  <Activity size={14} /> Farm Health Status
+                  <Activity size={14} /> {t('scorecard_status')}
                 </div>
-                <h3 className="text-2xl md:text-3xl font-black mb-2 text-white">AI Farm Scorecard</h3>
-                <p className="text-purple-200 text-sm md:text-base mb-4 max-w-md">Your automated farm evaluation is based on recent soil patterns, weather data, and crop scans.</p>
+                <h3 className="text-2xl md:text-3xl font-black mb-2 text-white">{t('scorecard_title')}</h3>
+                <p className="text-purple-200 text-sm md:text-base mb-4 max-w-md">{t('scorecard_desc')}</p>
                 <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">Soil Moisture: Optimal</span>
-                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">Pest Risk: Low</span>
-                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">Growth: Track</span>
+                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">{t('soil_moisture')}</span>
+                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">{t('pest_risk')}</span>
+                   <span className="bg-white/10 px-3 py-1 rounded-xl text-xs font-semibold backdrop-blur-sm">{t('growth')}</span>
                 </div>
               </div>
               
               <div className="shrink-0 flex items-center justify-center">
                  <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border-4 border-emerald-400 p-2 shadow-[0_0_30px_rgba(52,211,153,0.3)] flex flex-col justify-center items-center relative">
-                    <div className="absolute -top-2 bg-emerald-500 text-white text-[10px] uppercase font-bold py-0.5 px-2 rounded-full shadow-lg">Excellent</div>
+                    <div className="absolute -top-2 bg-emerald-500 text-white text-[10px] uppercase font-bold py-0.5 px-2 rounded-full shadow-lg">{t('excellent')}</div>
                     <span className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-emerald-300 to-emerald-500">94</span>
                     <span className="text-xs text-emerald-200 font-bold uppercase mt-1">/ 100</span>
                  </div>
@@ -189,7 +189,7 @@ const DashboardScreen = () => {
               <div className="flex justify-between items-center mb-2">
                 <h3 className="font-black text-gray-800 dark:text-gray-100 text-lg flex items-center gap-2">
                   <TrendingUp size={20} className="text-blue-500" /> 
-                  {language === 'en' ? '5-Day Temperature Trend' : 'तापमान पूर्वानुमान (5-दिन)'}
+                  {t('forecast_5day')}
                 </h3>
               </div>
               <div className="h-48 w-full mt-2">
@@ -223,13 +223,13 @@ const DashboardScreen = () => {
             <FileText className="absolute -right-6 -bottom-6 text-orange-200 dark:text-orange-500/20 opacity-50" size={120} />
             
             <div className="relative z-10 w-full sm:w-auto text-left">
-              <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Special Access</span>
-              <h3 className="text-xl md:text-2xl font-black text-orange-900 dark:text-orange-300 mb-1">सरकारी योजनाएं (Schemes)</h3>
-              <p className="text-orange-800 dark:text-orange-400 text-sm font-medium pr-10 md:pr-0">PM-KISAN, PMFBY एवं KCC में आपका स्टेटस चेक करें और नए लाभ उठाएं।</p>
+              <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">{t('schemes_tag')}</span>
+              <h3 className="text-xl md:text-2xl font-black text-orange-900 dark:text-orange-300 mb-1">{t('schemes_title')}</h3>
+              <p className="text-orange-800 dark:text-orange-400 text-sm font-medium pr-10 md:pr-0">{t('schemes_desc')}</p>
             </div>
             
             <button className="relative z-10 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-colors w-full sm:w-auto justify-center flex-shrink-0 shadow-md">
-               अभी चेक करें <ChevronRight size={18} />
+               {t('check_now')} <ChevronRight size={18} />
             </button>
           </div>
 
@@ -239,7 +239,7 @@ const DashboardScreen = () => {
             <div className="bg-white dark:bg-gray-800 rounded-3xl p-5 md:p-7 shadow-sm border border-gray-100 dark:border-gray-700 transition-colors">
                <div className="flex justify-between items-center mb-5">
                  <h3 className="font-black text-gray-800 dark:text-gray-100 text-lg flex items-center gap-2">
-                   <BellRing size={20} className="text-red-500"/> महत्वपूर्ण अलर्ट
+                   <BellRing size={20} className="text-red-500"/> {t('important_alerts')}
                  </h3>
                  <span className="bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-full">{dashboardData?.alerts?.length || 0} New</span>
                </div>
@@ -261,7 +261,7 @@ const DashboardScreen = () => {
 
             <div className="bg-white dark:bg-gray-800 rounded-3xl p-5 md:p-7 shadow-sm border border-gray-100 dark:border-gray-700 transition-colors">
                <h3 className="font-black text-gray-800 dark:text-gray-100 text-lg flex items-center gap-2 mb-5">
-                   <CheckCircle2 size={20} className="text-blue-500"/> आगामी कार्य
+                   <CheckCircle2 size={20} className="text-blue-500"/> {t('upcoming_tasks')}
                </h3>
                
                <div className="space-y-4">

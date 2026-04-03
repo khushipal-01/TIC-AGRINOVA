@@ -162,22 +162,45 @@ async def get_dashboard(phone: str, lang: str = "hi"):
     
     # 3. Create intelligent alerts based on weather condition
     alerts = []
-    if "rain" in real_weather.get("condition", "").lower() or "storm" in real_weather.get("condition", "").lower():
-        alerts.append({"id": 1, "type": "weather", "title": "Weather Alert", "description": "Rain expected. Postpone spraying."})
+    weather_cond = real_weather.get("condition", "").lower()
+    if "rain" in weather_cond or "storm" in weather_cond or "बारिश" in weather_cond:
+        alerts.append({
+            "id": 1, "type": "weather", 
+            "title": "Weather Alert" if lang == "en" else "मौसम अलर्ट", 
+            "description": "Rain expected. Postpone spraying." if lang == "en" else "बारिश की संभावना है। छिड़काव रोक दें।"
+        })
     elif int(real_weather.get("current_temp", "0")) > 35:
-        alerts.append({"id": 1, "type": "weather", "title": "High Heat Alert", "description": "Water your crops early morning."})
+        alerts.append({
+            "id": 1, "type": "weather", 
+            "title": "High Heat Alert" if lang == "en" else "हीटवेव अलर्ट", 
+            "description": "Water your crops early morning." if lang == "en" else "अपनी फसलों को सुबह जल्दी पानी दें।"
+        })
     else:
-        alerts.append({"id": 1, "type": "task", "title": "Optimal Conditions", "description": "Good weather for field operations today."})
+        alerts.append({
+            "id": 1, "type": "task", 
+            "title": "Optimal Conditions" if lang == "en" else "अनुकूल मौसम", 
+            "description": "Good weather for field operations today." if lang == "en" else "खेत के कामों के लिए आज अच्छा मौसम है।"
+        })
         
     return {
         "weather": real_weather,
         "alerts": alerts,
         "suggestion": ai_sug,
-        "tasks": [{"id": 1, "urgency": "Normal", "title": "Field Inspection", "desc": f"Monitor {user_crop}", "date": "Today"}]
+        "tasks": [{
+            "id": 1, "urgency": "Normal", 
+            "title": "Field Inspection" if lang == "en" else "खेत का निरीक्षण", 
+            "desc": f"Monitor {user_crop}" if lang == "en" else f"{user_crop} की निगरानी करें", 
+            "date": "Today" if lang == "en" else "आज"
+        }]
     }
 
 @app.get("/api/schemes")
-async def get_schemes():
+async def get_schemes(lang: str = "hi"):
+    if lang == "en":
+        return [
+            {"id": 1, "name": "🌾 PM-KISAN Samman Nidhi", "status": "active", "detailDesc": "Your next ₹2000 installment is arriving soon.", "date": "March 28", "actionTitle": "Status Board", "link": "https://pmkisan.gov.in/"},
+            {"id": 2, "name": "🛡️ PMFBY (Crop Insurance)", "status": "active", "detailDesc": "Your wheat crop is insured.", "date": "₹45,000", "actionTitle": "Claim Status", "link": "https://pmfby.gov.in/"}
+        ]
     return [
         {"id": 1, "name": "🌾 PM-KISAN सम्मान निधि", "status": "active", "detailDesc": "आपकी अगली ₹2000 की किश्त आने वाली है।", "date": "March 28", "actionTitle": "Status Board", "link": "https://pmkisan.gov.in/"},
         {"id": 2, "name": "🛡️ PMFBY (फसल बीमा योजना)", "status": "active", "detailDesc": "आपकी गेहूँ की फसल सुरक्षित है।", "date": "₹45,000", "actionTitle": "बीमा क्लेम", "link": "https://pmfby.gov.in/"}
