@@ -1,10 +1,14 @@
 from google import genai
 from config import config
 import json
+try:
+    from services.agmarknet_service import fetch_mandi_prices, format_mandi_records_for_chat
+except ImportError:
+    from backend_python.services.agmarknet_service import fetch_mandi_prices, format_mandi_records_for_chat
 
 # Setup Gemini Client
 def get_gemini_client():
-    if not config.GEMINI_API_KEY or config.GEMINI_API_KEY == "your_gemini_api_key_here":
+    if not config.GEMINI_API_KEY:
         return None
     return genai.Client(api_key=config.GEMINI_API_KEY)
 
@@ -38,6 +42,21 @@ def generate_chat_response(message: str, language: str, phone: str = None) -> di
         - Season: {profile.get('season')}
         Make your advice highly specific to these conditions (weather, soil suitability, and local schemes).
         """
+        
+    msg_lower = message.lower()
+    if any(k in msg_lower for k in ["mandi", "price", "rate", "भाव", "मंडी", "कीमत", "रेट"]):
+        state = profile.get('location', '').split(',')[0] if profile else None
+        crop = profile.get('crop') if profile else None
+        
+        # Determine fallback if we can't extract cleanly from profile
+        try:
+            records = fetch_mandi_prices(limit=3)
+            if records:
+                mandi_context = format_mandi_records_for_chat(records, language)
+                context += f"\n\nLive AGMARKNET Market Data (use this to answer the user):\n{mandi_context}\n"
+        except Exception as e:
+            pass
+        
         
     lang_instruction = "Reply ENTIRELY in Hindi (Devanagari script) using simple, natural phrasing." if language == 'hi' else "Reply in clear English."
 

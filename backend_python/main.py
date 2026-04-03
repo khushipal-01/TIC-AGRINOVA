@@ -1,6 +1,10 @@
 import os
 import json
 from weather_service import fetch_real_time_weather, generate_weather_crop_suggestion
+try:
+    from services.agmarknet_service import fetch_mandi_prices
+except ImportError:
+    from backend_python.services.agmarknet_service import fetch_mandi_prices
 import urllib.request
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -207,12 +211,73 @@ async def get_schemes(lang: str = "hi"):
     ]
 
 @app.get("/api/mandi")
-async def get_mandi_prices():
+async def get_mandi_prices(state: str = None, commodity: str = None, lang: str = "hi"):
+    
+    # Simple translation dictionary
+    crop_translations = {
+        "Wheat": "गेहूँ",
+        "Soyabean": "सोयाबीन",
+        "Soybean": "सोयाबीन",
+        "Paddy(Dhan)(Common)": "धान",
+        "Paddy(Dhan)(Basmati)": "बासमती धान",
+        "Cotton": "कपास",
+        "Maize": "मक्का",
+        "Mustard": "सरसों",
+        "Gram": "चना",
+        "Onion": "प्याज",
+        "Potato": "आलू",
+        "Tomato": "टमाटर",
+        "Garlic": "लहसुन",
+        "Carrot": "गाजर",
+        "Bajra(Pearl Millet/Cumbu)": "बाजरा",
+    }
+    
+    def translate_name(eng_name):
+        if lang != "hi": return eng_name
+        for key, val in crop_translations.items():
+            if key.lower() in eng_name.lower():
+                return val
+        return eng_name
+    
+    # Try fetching real data
+    try:
+        real_records = fetch_mandi_prices(state=state, commodity=commodity, limit=5)
+        if real_records and len(real_records) > 0:
+            market_eng = real_records[0].get("market", "Unknown")
+            market = f"{market_eng} मंडी" if lang == "hi" else market_eng
+            last_updated = real_records[0].get("arrival_date", "Today")
+            commodities = []
+            for rec in real_records:
+                base_commodity = rec.get('commodity', '')
+                translated_commodity = translate_name(base_commodity)
+                name = f"{translated_commodity} ({rec.get('variety', '')})"
+                
+                price = rec.get("modal_price", 0)
+                cmd = {"name": name, "price": price, "volume": "-", "trend": "+0.0%", "quality": rec.get("grade", "FAQ")}
+                commodities.append(cmd)
+            
+            return {
+                "last_updated": last_updated,
+                "market": market,
+                "commodities": commodities
+            }
+    except Exception as e:
+        print(f"Error serving real mandi prices: {e}")
+        
+    # Fallback response
+    if lang == "en":
+        return {
+             "last_updated": "Today 10:30 AM", "market": "Indore [Mock]",
+             "commodities": [
+                 {"name": "Wheat", "price": 2180, "volume": "1,240 qnt", "trend": "+2.1%", "quality": "FAQ"},
+                 {"name": "Soybean", "price": 4600, "volume": "2,100 qnt", "trend": "+1.2%", "quality": "FAQ"}
+             ]
+        }
     return {
-         "last_updated": "आज 10:30 AM", "market": "इंदौर (Indore)",
+         "last_updated": "आज 10:30 AM", "market": "इंदौर [Mock]",
          "commodities": [
-             {"name": "गेहूँ (Wheat)", "price": 2180, "volume": "1,240 qnt", "trend": "+2.1%", "quality": "FAQ"},
-             {"name": "सोयाबीन (Soybean)", "price": 4600, "volume": "2,100 qnt", "trend": "+1.2%", "quality": "FAQ"}
+             {"name": "गेहूँ", "price": 2180, "volume": "1,240 qnt", "trend": "+2.1%", "quality": "FAQ"},
+             {"name": "सोयाबीन", "price": 4600, "volume": "2,100 qnt", "trend": "+1.2%", "quality": "FAQ"}
          ]
     }
 

@@ -1,14 +1,12 @@
 import os
 import requests
-from dotenv import load_dotenv
+from config import config
 
-load_dotenv()
-
-OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY", "")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+OPENWEATHER_API_KEY = config.OPENWEATHER_API_KEY
+GEMINI_API_KEY = config.GEMINI_API_KEY
 
 def get_gemini_client():
-    if not GEMINI_API_KEY or GEMINI_API_KEY == "your_gemini_api_key_here":
+    if not GEMINI_API_KEY:
         return None
     try:
         from google import genai

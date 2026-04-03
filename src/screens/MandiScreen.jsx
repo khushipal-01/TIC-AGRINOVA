@@ -5,12 +5,12 @@ import { useAppContext } from '../context/AppContext';
 import { mandiPrices as fallbackPrices } from '../data/mockData';
 
 const MandiScreen = () => {
-  const { t } = useAppContext();
+  const { t, language } = useAppContext();
   const [marketData, setMarketData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/mandi')
+    fetch(`/api/mandi?lang=${language}`)
       .then(res => res.json())
       .then(data => {
         setMarketData(data);
@@ -20,7 +20,7 @@ const MandiScreen = () => {
         console.error("Failed to fetch mandi data:", err);
         setLoading(false);
       });
-  }, []);
+  }, [language]);
 
   // Mock chart data
   const chartData = [1980, 2020, 1990, 2050, 2100, 2135, 2180];

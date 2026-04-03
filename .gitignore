@@ -33,3 +33,7 @@ __pycache__/
 **/__pycache__/
 *.pyc
 *.bak
+
+# Generated Audio Files
+*.mp3
+**/static/audio/*.mp3
