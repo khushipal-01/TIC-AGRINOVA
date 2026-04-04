@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Leaf, Phone, ArrowRight, CheckCircle2, Lock, User, MapPin, IndianRupee, Sprout } from 'lucide-react';
 
 // Using relative API path (mapped via Vite or Render) or fallback to localhost during dev
-const API_BASE = window.location.origin.includes('localhost') ? 'http://localhost:8000' : '';
+const API_BASE = window.location.origin.includes('localhost') ? 'http://localhost:8000' : 'https://khet-sathi.onrender.com';
 
 const LoginScreen = () => {
   const navigate = useNavigate();

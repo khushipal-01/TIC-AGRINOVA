@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
 
-const API_BASE = window.location.origin.includes('localhost') ? 'http://localhost:8000' : '';
+const API_BASE = window.location.origin.includes('localhost') ? 'http://localhost:8000' : 'https://khet-sathi.onrender.com';
 
 const DashboardScreen = () => {
   const navigate = useNavigate();

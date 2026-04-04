@@ -5,7 +5,7 @@ import { ShoppingCart, Star, ShieldCheck, MapPin, Truck, Building2, Store, Check
 import { useNavigate } from 'react-router-dom';
 import { sendSystemNotification } from '../utils/notifications';
 
-const API_BASE = window.location.origin.includes('localhost') ? 'http://localhost:8000' : '';
+const API_BASE = window.location.origin.includes('localhost') ? 'http://localhost:8000' : 'https://khet-sathi.onrender.com';
 
 const StoreScreen = () => {
   const { t, language } = useAppContext();
