@@ -1,20 +1,21 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import Navbar from '../components/Navbar';
-import { Camera, Image as ImageIcon, Loader2, AlertCircle, CheckCircle2, PhoneCall } from 'lucide-react';
+import { Camera, Image as ImageIcon, Loader2, AlertCircle, CheckCircle2, PhoneCall, X } from 'lucide-react';
+import Webcam from 'react-webcam';
 
 const DiseaseScreen = () => {
   const [analyzing, setAnalyzing] = useState(false);
   const [result, setResult] = useState(null);
   const [imagePreview, setImagePreview] = useState("https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=400");
+  const [isWebcamActive, setIsWebcamActive] = useState(false);
   const fileInputRef = useRef(null);
+  const webcamRef = useRef(null);
 
-  const handleImageUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
+  const processFile = async (file) => {
     setImagePreview(URL.createObjectURL(file));
     setAnalyzing(true);
     setResult(null);
+    setIsWebcamActive(false);
     
     try {
       const formData = new FormData();
@@ -63,10 +64,32 @@ const DiseaseScreen = () => {
     }
   };
 
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    processFile(file);
+  };
+
+  const capturePhoto = useCallback(() => {
+    if (webcamRef.current) {
+      const imageSrc = webcamRef.current.getScreenshot();
+      if (imageSrc) {
+        fetch(imageSrc)
+          .then(res => res.blob())
+          .then(blob => {
+            const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
+            processFile(file);
+          });
+      }
+    }
+  }, [webcamRef]);
+
   const triggerCamera = () => {
+    setIsWebcamActive(true);
+  };
+
+  const triggerGallery = () => {
     if (fileInputRef.current) {
-      // We can use a property to try to force camera if we want, but letting OS decide is safer 
-      // capture="environment" on input
       fileInputRef.current.click();
     }
   };
@@ -74,6 +97,42 @@ const DiseaseScreen = () => {
   return (
     <div className="flex flex-col h-full bg-[#F5F5EE] dark:bg-gray-950 min-h-screen pb-6 transition-colors">
       <Navbar title="फसल रोग डिटेक्शन" />
+
+      {isWebcamActive && (
+        <div className="fixed inset-0 z-50 bg-black flex flex-col pt-[calc(env(safe-area-inset-top)+1rem)] pb-[calc(env(safe-area-inset-bottom)+2rem)]">
+          <div className="flex justify-between items-center px-4 mb-4 text-white">
+            <h2 className="text-xl font-bold">फोटो खींचें</h2>
+            <button onClick={() => setIsWebcamActive(false)} className="bg-white/20 p-2 rounded-full backdrop-blur-md">
+              <X size={24} />
+            </button>
+          </div>
+          
+          <div className="flex-1 relative overflow-hidden bg-black flex items-center justify-center rounded-2xl mx-2">
+            <Webcam
+              audio={false}
+              ref={webcamRef}
+              screenshotFormat="image/jpeg"
+              videoConstraints={{ facingMode: "environment" }}
+              className="w-full h-full object-cover"
+            />
+            {/* Guide overlay */}
+            <div className="absolute inset-0 pointer-events-none border-2 border-dashed border-white/40 m-6 rounded-xl flex items-center justify-center">
+               <div className="bg-black/50 text-white/80 px-4 py-2 rounded-full text-sm backdrop-blur-md">
+                  फसल की बीमारी को बीच में रखें
+               </div>
+            </div>
+          </div>
+          
+          <div className="flex justify-center items-center h-32 space-x-12 px-6 mt-4">
+            <button 
+              onClick={capturePhoto}
+              className="bg-white text-primary p-5 rounded-full border-[6px] border-white/30 backdrop-blur-md transform active:scale-95 transition-all shadow-xl flex items-center justify-center"
+            >
+              <Camera size={36} className="text-primary" />
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="p-4 flex-1">
         {!result && !analyzing && (
@@ -102,7 +161,7 @@ const DiseaseScreen = () => {
                 <span>कैमरा खोलें</span>
               </button>
               <button 
-                onClick={triggerCamera}
+                onClick={triggerGallery}
                 className="flex-1 bg-white dark:bg-gray-800 border-2 border-primary text-primary dark:text-accent py-4 rounded-2xl font-bold flex flex-col items-center gap-2 shadow-sm focus:scale-95 transition-transform hover:bg-green-50 dark:hover:bg-gray-700"
               >
                 <ImageIcon size={24} />

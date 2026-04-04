@@ -9,7 +9,7 @@ KhetSaathi is an advanced, AI-powered agricultural tech platform designed specif
 * **📈 Real-Time Mandi Prices (AGMARKNET Integration):** Live access to crop pricing across Indian APMC Mandis using the official Data.gov.in AGMARKNET dataset.
 * **🌦️ Dynamic Weather Intelligence:** Integrated OpenWeather map forecasts. Provides crucial 5-day trending graphs and AI-generated task suggestions based on current weather patterns (e.g., "Postpone spraying due to rain").
 * **🧑‍🔬 Agronomist Expert Panel:** Complete consultation portal allowing farmers to book sessions, chat, or call certified agricultural experts.
-* **🩺 Crop Disease & Pesticide Scanners:** (Vision AI module) Identifies plant diseases and authenticates pesticide batches from a simple phone scan.
+* **🩺 Crop Disease & Pesticide Scanners:** (Vision AI module) Identifies plant diseases and authenticates pesticide batches from a simple phone scan. Includes a fully integrated **Live WebCam module** for unhindered direct photo captures directly from the browser!
 * **📋 Government Schemes Board:** Aggregates live data and status tracking for crucial schemes like PM-KISAN, KCC, and PMFBY.
 * **🌐 Full Bilingual Support:** Seamless UI toggle between English and conversational Hindi to ensure digital inclusivity for rural India.
 
