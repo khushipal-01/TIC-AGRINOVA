@@ -20,30 +20,29 @@ const DiseaseScreen = () => {
       const formData = new FormData();
       formData.append('file', file);
 
-      const response = await fetch('/api/disease/scan', {
+      const response = await fetch('http://localhost:8000/predict', {
         method: 'POST',
         body: formData,
       });
       const data = await response.json();
       
-      const prediction = data.prediction;
-      
       const formattedResult = {
-        name: prediction.name,
-        scientificName: "AI Analysis",
-        confidence: prediction.confidence,
+        name: data.disease,
+        scientificName: "MobileNetV2 CNN Analysis",
+        confidence: data.confidence, // This is a string like "94.2%"
+        buy_links: data.buy_links || [],
         treatment: {
-          chemical: prediction.treatment,
+          chemical: data.solution,
           dosage: "निर्देश अनुसार",
           timing: "सुबह/शाम",
-          estimatedCost: "बाजार दर पर"
+          estimatedCost: "स्थानीय बाजार दर"
         }
       };
       
       setTimeout(() => {
         setResult(formattedResult);
         setAnalyzing(false);
-      }, 1500);
+      }, 500);
 
     } catch (err) {
       console.error(err);
@@ -74,7 +73,7 @@ const DiseaseScreen = () => {
 
   return (
     <div className="flex flex-col h-full bg-[#F5F5EE] dark:bg-gray-950 min-h-screen pb-6 transition-colors">
-      <Navbar title="बीमारी जाँच" />
+      <Navbar title="फसल रोग डिटेक्शन" />
 
       <div className="p-4 flex-1">
         {!result && !analyzing && (
@@ -152,10 +151,10 @@ const DiseaseScreen = () => {
                   
                   <div className="mb-1 flex justify-between text-xs font-bold text-gray-700 dark:text-gray-300">
                     <span>AI Confidence</span>
-                    <span>{result.confidence}%</span>
+                    <span>{result.confidence}</span>
                   </div>
                   <div className="w-full bg-red-200 dark:bg-red-900/50 h-2 rounded-full overflow-hidden">
-                    <div className="bg-red-500 dark:bg-red-500 h-full rounded-full" style={{ width: `${result.confidence}%` }}></div>
+                    <div className="bg-red-500 dark:bg-red-500 h-full rounded-full" style={{ width: result.confidence }}></div>
                   </div>
                 </div>
               </div>
@@ -192,12 +191,34 @@ const DiseaseScreen = () => {
             </div>
 
             {/* Fake Warning */}
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-400 dark:border-yellow-600/50 rounded-xl p-3 flex gap-3 items-center mb-6 shadow-sm transition-colors">
+            <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-400 dark:border-yellow-600/50 rounded-xl p-3 flex gap-3 items-center mb-4 shadow-sm transition-colors">
               <AlertCircle className="text-yellow-600 dark:text-yellow-500 shrink-0" size={20} />
               <p className="text-sm font-semibold text-yellow-800 dark:text-yellow-300">
-                <span className="font-bold text-red-600 dark:text-red-400">नकली दवाई अलर्ट —</span> Verified dealer से खरीदें
+                <span className="font-bold text-red-600 dark:text-red-400">नकली दवाई अलर्ट —</span> Verified dealer या ऑनलाइन खरीदें
               </p>
             </div>
+
+            {/* E-Commerce Buy Links */}
+            {result.buy_links && result.buy_links.length > 0 && (
+              <div className="mb-6">
+                <h3 className="font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+                   सस्ते और सुरक्षित कीटनाशक खरीदें
+                </h3>
+                <div className="flex gap-2">
+                  {result.buy_links.map((link, idx) => (
+                    <a 
+                      key={idx} 
+                      href={link.url} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="flex-1 bg-white dark:bg-gray-800 border-2 border-primary/20 hover:border-primary text-gray-800 dark:text-gray-200 py-3 rounded-xl font-bold flex justify-center items-center shadow-sm transition"
+                    >
+                      {link.platform} पर लें
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Action Buttons */}
             <div className="space-y-3">

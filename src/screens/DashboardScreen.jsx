@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import { 
-  CloudSun, Sun, MapPin, 
+  CloudSun, Sun, MapPin, ThermometerSun, Calendar, AlertTriangle, Info,
   Leaf, Mic, QrCode, TrendingUp, BellRing, ChevronRight, CheckCircle2, Factory, FileText, Droplets, Users, Activity
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -129,6 +129,77 @@ const DashboardScreen = () => {
                   </div>
                 </div>
               </div>
+            </div>
+
+          </div>
+
+          {/* --- Advanced Weather Action Panel --- */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            {/* Aaj Kya Kare (Most Useful) */}
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl p-5 border border-blue-100 dark:border-blue-800 shadow-sm flex flex-col justify-between">
+               <h3 className="text-sm font-bold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
+                 <Info size={16}/> आज क्या करें?
+               </h3>
+               <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-blue-50 dark:border-blue-900/50">
+                 <p className="text-lg font-black text-gray-800 dark:text-gray-100">आज पानी देने की ज़रूरत नहीं 🌧️</p>
+                 <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mt-1">खेत के काम के लिए अच्छा दिन है ✅</p>
+               </div>
+            </div>
+
+            {/* Hourly & Danger Alerts */}
+            <div className="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between space-y-3">
+               
+               {/* Danger Alert */}
+               <div className="bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500 rounded-lg p-3 flex gap-3 text-red-800 dark:text-red-300 items-center">
+                  <AlertTriangle className="shrink-0" size={20} />
+                  <div>
+                    <p className="text-sm font-bold">आंधी का अलर्ट 🔴</p>
+                    <p className="text-xs">दोपहर बाद तेज हवाएं: फसल को कवर करें!</p>
+                  </div>
+               </div>
+
+               {/* Hourly Guide */}
+               <div className="flex justify-between items-center bg-gray-50 dark:bg-gray-900/50 rounded-xl p-2 px-4 shadow-inner text-sm mt-2">
+                 <div className="text-center">
+                    <p className="font-bold text-gray-800 dark:text-gray-200">सुबह</p>
+                    <p className="text-xs text-green-600 dark:text-green-400 font-bold">Spraying 🌿</p>
+                 </div>
+                 <div className="h-8 w-px bg-gray-200 dark:bg-gray-700"></div>
+                 <div className="text-center">
+                    <p className="font-bold text-gray-800 dark:text-gray-200">दोपहर</p>
+                    <p className="text-xs text-orange-500 dark:text-orange-400 font-bold">Avoid Heat ☀️</p>
+                 </div>
+               </div>
+            </div>
+
+            {/* Water Indicator & Weekly Planning */}
+            <div className="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm space-y-4">
+               {/* Water Requirement */}
+               <div>
+                  <h3 className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2 mb-2">
+                     <Droplets className="text-blue-500" size={16}/> सिंचाई (Water Need)
+                  </h3>
+                  <div className="flex bg-gray-100 dark:bg-gray-900 rounded-full h-8 overflow-hidden relative shadow-inner">
+                    <div className="w-1/3 bg-red-400 text-white text-[10px] flex items-center justify-center font-bold">Low ❌</div>
+                    <div className="w-1/3 bg-orange-400 text-white text-[10px] flex items-center justify-center font-bold">Med ⚠️</div>
+                    <div className="w-1/3 bg-green-500 text-white text-[10px] flex items-center justify-center font-bold">High ✅</div>
+                    {/* Active pointer mock */}
+                    <div className="absolute top-0 bottom-0 left-0 w-1/3 bg-red-500/80 border-2 border-white dark:border-gray-800 rounded-full flex items-center justify-center">
+                       <span className="text-xs font-black text-white">Low ❌</span>
+                    </div>
+                  </div>
+               </div>
+
+               {/* Weekly Plan */}
+               <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-xl border border-green-100 dark:border-green-800/30">
+                  <h4 className="text-xs font-bold text-green-800 dark:text-green-400 flex items-center gap-1 mb-1">
+                    <Calendar size={12}/> Weekly Plan
+                  </h4>
+                  <p className="text-xs text-green-700 dark:text-green-300 font-medium">
+                     "আগले 3 दिन खेती के लिए बढ़िया हैं। 2 दिन बाद बारिश आ सकती है - काम जल्दी निपटाएं।"
+                  </p>
+               </div>
             </div>
 
           </div>

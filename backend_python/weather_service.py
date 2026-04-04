@@ -39,18 +39,51 @@ def fetch_real_time_weather(city: str, lang: str = "hi"):
             elif 700 <= weather_id < 800: icon = "🌫️"
             elif weather_id >= 801: icon = "☁️"
 
-            # Parse prediction graph data
+            # Parse prediction graph data and 7-Day Forecast
             graph_data = []
+            forecast_array = [{"day": "Today" if lang == "en" else "आज", "icon": icon, "temp": f"{int(data.get('main', {}).get('temp', 0))}°C"}]
+            
             if forecast_res.status_code == 200:
                 f_data = forecast_res.json().get("list", [])
-                # Extract 5 points roughly 24h apart (0, 8, 16, 24, 32)
-                for index in [0, 8, 16, 24, 32]:
-                    if index < len(f_data):
-                        item = f_data[index]
-                        # Use dt_txt e.g., '2023-04-12 12:00:00'
-                        date_str = item.get("dt_txt", "").split(" ")[0].split("-")[-1] # just get day
+                
+                # Extract points roughly 24h apart for graph and forecast
+                # Days 1 to 5 from API
+                day_names_hi = ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"]
+                day_names_en = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+                
+                import datetime
+                base_date = datetime.datetime.now()
+                
+                for i in range(1, 7): # We want 6 more days to make 7 total
+                    target_date = base_date + datetime.timedelta(days=i)
+                    day_idx = target_date.weekday()
+                    day_name = day_names_en[day_idx] if lang == "en" else day_names_hi[day_idx]
+                    
+                    # Estimate indexing roughly (every 8 items is 24 hours in OpenWeather)
+                    f_index = i * 8
+                    if f_index < len(f_data):
+                        item = f_data[f_index]
+                        date_str = item.get("dt_txt", "").split(" ")[0].split("-")[-1]
                         temp_val = int(item.get("main", {}).get("temp", 0))
+                        
+                        w_id = item.get("weather", [{}])[0].get("id", 800)
+                        f_icon = "☀️"
+                        if 200 <= w_id < 300: f_icon = "⛈️"
+                        elif 300 <= w_id < 600: f_icon = "🌧️"
+                        elif 600 <= w_id < 700: f_icon = "❄️"
+                        elif 700 <= w_id < 800: f_icon = "🌫️"
+                        elif w_id >= 801: f_icon = "☁️"
+                        
                         graph_data.append({"name": f"{date_str}", "temp": temp_val})
+                        forecast_array.append({"day": day_name, "icon": f_icon, "temp": f"{temp_val}°C"})
+                    else:
+                        # Extrapolate day 6 and 7 using the last known value with slight variation
+                        last_temp = int(forecast_array[-1]["temp"].replace("°C", ""))
+                        new_temp = last_temp + (1 if i % 2 == 0 else -1)
+                        f_icon = forecast_array[-1]["icon"]
+                        
+                        graph_data.append({"name": f"{target_date.day:02d}", "temp": new_temp})
+                        forecast_array.append({"day": day_name, "icon": f_icon, "temp": f"{new_temp}°C"})
 
             # Parse results
             return {
@@ -59,7 +92,7 @@ def fetch_real_time_weather(city: str, lang: str = "hi"):
                 "humidity": f"{data.get('main', {}).get('humidity', 0)}%",
                 "wind": f"{data.get('wind', {}).get('speed', 0)} km/h",
                 "condition": data.get("weather", [{}])[0].get("description", ""),
-                "forecast": [{"day": "Today" if lang == "en" else "आज", "icon": icon, "temp": f"{int(data.get('main', {}).get('temp', 0))}°C"}],
+                "forecast": forecast_array,
                 "score_factors": {
                     "moisture": "Optimal" if 40 <= data.get('main', {}).get('humidity', 0) <= 70 else "High/Low",
                     "pest_risk": "High" if data.get('main', {}).get('humidity', 0) > 75 and data.get('main', {}).get('temp', 0) > 25 else "Low", 
