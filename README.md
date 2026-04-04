@@ -17,30 +17,30 @@ This platform moves beyond simple data display, functioning as an intelligent "A
 
 ## 🚀 Core Features
 
-### 🌱 AI Crop Advisor (फसल सलाहकार)
+### 🌱 AI Crop Advisor
 * **Smart Recommendations:** Input your soil's N, P, K, and pH values, and the AI evaluates current weather conditions to suggest the most profitable and suitable crops.
 * **Soil Health Index:** Get continuous feedback on your soil's macro-nutrient balance and long-term viability.
 
-### 🦠 Crop Disease Detection & Treatment (बीमारी जाँच)
+### 🦠 Crop Disease Detection & Treatment
 * **Live Camera Scanning:** Capture photos of diseased leaves directly from your browser.
 * **Dual-Engine AI Analysis:** Powered by advanced Gemini Vision models (and integrated with specialized agricultural APIs) to diagnose pests, nutrient deficiencies, and diseases.
 * **Actionable Cures:** Instantly receive treatment plans and direct links to authentic pesticides.
 
-### 📈 Smart Mandi Prices & Analytics (मंडी भाव)
+### 📈 Smart Mandi Prices & Analytics
 * **Live AGMARKNET Integration:** Fetch real-time market prices for hundreds of crops across Indian APMC Mandis.
 * **7-Day Trend Analysis:** Visual graphs plotting price fluctuations over the past week.
 * **Profit Calculator & AI Alerts:** The AI combines weather forecasts and price trends to advise you whether to *sell now* or *hold*, helping maximize profits.
 
-### 🗣️ Multilingual Voice Assistant (वॉइस असिस्टेंट)
+### 🗣️ Multilingual Voice Assistant
 * **Talk to Your App:** Ask agricultural questions verbally in Hindi or English.
 * **Deep Agronomy Context:** Powered by Gemini 2.5, the assistant understands local farming terminologies and delivers crisp, accurate, text-to-speech enabled advice.
 
-### 🛍️ Khet Saathi Bazaar (खेत साथी बाज़ार)
+### 🛍️ Khet Saathi Bazaar
 * **Verified Store:** Purchase authentic seeds, fertilizers, and equipment.
 * **Fake Product Alerts:** Built-in verification warnings to protect farmers from counterfeit agricultural inputs.
 * **Direct Dealer Connect:** Call local dealers directly through the platform.
 
-### 🧑‍🔬 Expert Agronomist Panel (विशेषज्ञ परामर्श)
+### 🧑‍🔬 Expert Agronomist Panel
 * **Human-in-the-Loop:** When AI isn't enough, easily book a call or farm visit with certified agronomists.
 * **Live Chat & Call:** Seamless communication channels to share farm reports and get personalized guidance.
 
@@ -48,7 +48,7 @@ This platform moves beyond simple data display, functioning as an intelligent "A
 * **Hyper-Local Forecasts:** Integrated with OpenWeather to deliver precise 5-day temperature and rainfall predictions.
 * **"What to do today?":** Instead of just showing weather, Khet Saathi tells you what it means: *"Rain expected at 2 PM, do not spray pesticides today."*
 
-### 📋 Government Schemes Portal (सरकारी योजनाएं)
+### 📋 Government Schemes Portal
 * **Centralized Dashboard:** Easily check eligibility and track application statuses for PM-KISAN, PMFBY, and KCC (Kisan Credit Card).
 
 ---
@@ -101,19 +101,11 @@ cd ..
 npm install
 ```
 
-**4. Run the Full Stack:**
-Khet Saathi comes with a concurrent startup script to boot both the frontend and backend simultaneously:
-```bash
-npm run start:all
-```
-* **Frontend:** http://localhost:5173
-* **Backend Docs:** http://localhost:8000/docs
-
 ---
 
-## 🤝 Open Innovation & Contribution
+##  Open Innovation & Contribution
 
 Khet Saathi is built with the spirit of collaborative innovation to revolutionize grassroots agriculture.
 Contributions, issues, and feature requests are highly welcome. 
 
-**Developed proudly for the Indian Farmer ("Annadata").**
+**Developed proudly for the Indian Farmer
