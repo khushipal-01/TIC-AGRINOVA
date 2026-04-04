@@ -100,10 +100,15 @@ def generate_chat_response(message: str, language: str, phone: str = None) -> di
         suggestions = ["मौसम रिपोर्ट", "मंडी भाव", "फसल बीमारियां"] if language == 'hi' else ["Weather Report", "Mandi Prices", "Crop Diseases"]
         
         if "SUGGESTIONS:" in raw_text:
-            parts = raw_text.split("SUGGESTIONS:")
-            answer = parts[0].strip()
-            sug_raw = parts[1].strip().split('|')
-            suggestions = [s.strip() for s in sug_raw if s.strip()][:3]
+            try:
+                parts = raw_text.split("SUGGESTIONS:")
+                answer = parts[0].strip()
+                sug_raw = parts[-1].strip().replace("\n", "").split('|')
+                suggestions = [s.strip() for s in sug_raw if s.strip()][:3]
+                if not suggestions:
+                    raise ValueError("Empty suggestions list")
+            except Exception:
+                suggestions = ["मौसम रिपोर्ट", "मंडी भाव", "फसल बीमारियां"] if language == 'hi' else ["Weather Report", "Mandi Prices", "Crop Diseases"]
             
         return {
             "answer": answer,

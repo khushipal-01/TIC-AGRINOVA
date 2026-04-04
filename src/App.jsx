@@ -15,9 +15,12 @@ import BottomNav from './components/BottomNav';
 import Sidebar from './components/Sidebar';
 import TopHeader from './components/TopHeader';
 import { AppProvider, useAppContext } from './context/AppContext';
+import KisanHelplineFloat from './components/KisanHelplineFloat';
 
 // A wrapper that shows BottomNav on mobile and Sidebar on desktop
 const AppLayout = ({ children, showNav = true }) => {
+  const { language } = useAppContext();
+  
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-gray-950 transition-colors w-full">
       <TopHeader />
@@ -28,6 +31,7 @@ const AppLayout = ({ children, showNav = true }) => {
         </div>
       </div>
       {showNav && <BottomNav />}
+      <KisanHelplineFloat lang={language} />
     </div>
   );
 };

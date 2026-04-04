@@ -11,6 +11,7 @@ except ImportError:
 import urllib.request
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from starlette.requests import Request
@@ -37,9 +38,11 @@ except ImportError:
 
 app = FastAPI(title="KhetSaathi & Agriculture AI Backend", version="2.0.0")
 
+app.add_middleware(GZipMiddleware, minimum_size=500)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origin_regex=r"https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)(:\d+)?",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -173,7 +176,20 @@ async def get_dashboard(phone: str, lang: str = "hi"):
         # Fallback if API fails
         real_weather = {
             "city": user_city, "current_temp": "28", "humidity": "45%", "wind": "10 km/h", "condition": "Clear",
-            "forecast": [{"day": "आज", "icon": "☀️", "temp": "28°C"}]
+            "forecast": [{"day": "आज", "icon": "☀️", "temp": "28°C"}],
+            "graphData": [
+                {"name": "28", "temp": 28},
+                {"name": "29", "temp": 29},
+                {"name": "30", "temp": 27},
+                {"name": "31", "temp": 26},
+                {"name": "01", "temp": 27},
+                {"name": "02", "temp": 29},
+                {"name": "03", "temp": 30}
+            ],
+            "score_factors": {
+                "moisture": "Optimal",
+                "pest_risk": "Low"
+            }
         }
         
     # 2. Get AI suggestion based on weather + crop

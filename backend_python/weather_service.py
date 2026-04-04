@@ -1,5 +1,6 @@
 import os
 import requests
+from cachetools import TTLCache
 from config import config
 
 OPENWEATHER_API_KEY = config.OPENWEATHER_API_KEY
@@ -105,8 +106,14 @@ def fetch_real_time_weather(city: str, lang: str = "hi"):
         print(f"Weather API Error: {e}")
         return None
 
+AI_WEATHER_CACHE = TTLCache(maxsize=100, ttl=3600)
+
 def generate_weather_crop_suggestion(weather_data: dict, crop: str, lang: str = "hi") -> dict:
     fallback_title = "Weather Suggestion" if lang == "en" else "मौसम सुझाव"
+    cache_key = f"{weather_data.get('city', '')}_{weather_data.get('current_temp', '')}_{crop}_{lang}"
+    if cache_key in AI_WEATHER_CACHE:
+        return AI_WEATHER_CACHE[cache_key]
+
     if not weather_data:
         return {"title": fallback_title, "text": "Maintain soil moisture and use fertilizer accordingly." if lang == "en" else "खेत की नमी बनाए रखें और उर्वरक का प्रयोग करें।"}
     
@@ -147,7 +154,9 @@ def generate_weather_crop_suggestion(weather_data: dict, crop: str, lang: str = 
             model='gemini-2.5-flash-lite',
             contents=prompt
         )
-        return {"title": "AI Farming Suggestion" if lang == "en" else "मौसम आधारित AI कृषि सुझाव", "text": response.text.strip()}
+        res = {"title": "AI Farming Suggestion" if lang == "en" else "मौसम आधारित AI कृषि सुझाव", "text": response.text.strip()}
+        AI_WEATHER_CACHE[cache_key] = res
+        return res
     except Exception as e:
         print(f"Gemini Weather Suggestion Error: {e}")
         return {"title": fallback_title, "text": f"Temp in {city} is {temp}°C. Take care of {crop}." if lang == "en" else f"{city} में तापमान {temp}°C है। {crop} की देखभाल करें।"}
