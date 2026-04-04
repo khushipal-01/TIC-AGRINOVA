@@ -7,3 +7,4 @@ python-multipart
 tensorflow
 numpy
 Pillow
+cachetools

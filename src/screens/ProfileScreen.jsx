@@ -62,27 +62,31 @@ const ProfileScreen = () => {
   ];
 
   return (
-    <div className="flex flex-col h-full bg-[#F5F5EE] min-h-screen">
+    <div className="flex flex-col h-full bg-theme-main min-h-screen relative transition-colors">
+      <div className="absolute inset-0 bg-[#F5F5EE]/80 dark:bg-gray-950/90 backdrop-blur-md z-0 pointer-events-none"></div>
+      <div className="relative z-10 w-full flex flex-col min-h-screen animate-slide-up">
       <Navbar title={t('profile')} />
 
-      {/* Tabs Menu */}
-      <div className="bg-white border-b border-gray-200 px-2 pt-2 flex justify-between">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex flex-col items-center flex-1 py-3 border-b-2 transition-colors duration-200 ${
-              activeTab === tab.id 
-                ? 'border-[#1A6B3C] text-[#1A6B3C]' 
-                : 'border-transparent text-gray-500 hover:text-gray-700'
-            }`}
-          >
-             <div className="mb-1">{tab.icon}</div>
-             <span className={`text-[11px] font-medium ${activeTab === tab.id ? 'font-bold' : ''}`}>
-               {tab.label}
-             </span>
-          </button>
-        ))}
+      {/* Tabs Menu (Frosted Glass Pill Container) */}
+      <div className="px-4 pt-3 pb-1 z-20">
+        <div className="glass-dark bg-white/50 dark:bg-gray-800/50 rounded-2xl p-1 flex justify-between shadow-md border border-white/40 dark:border-white/10 backdrop-blur-xl">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex flex-col items-center flex-1 py-2 rounded-xl transition-all duration-300 ${
+                activeTab === tab.id 
+                  ? 'bg-gradient-to-br from-[#1A6B3C] to-emerald-700 text-white shadow-md scale-95' 
+                  : 'bg-transparent text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5'
+              }`}
+            >
+               <div className="mb-0.5">{tab.icon}</div>
+               <span className={`text-[10px] font-medium tracking-wide ${activeTab === tab.id ? 'font-black' : ''}`}>
+                 {tab.label}
+               </span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="p-4 flex-1 overflow-y-auto pb-24">
@@ -92,18 +96,18 @@ const ProfileScreen = () => {
           <div className="flex justify-center py-10"><p className="text-gray-500 font-bold animate-pulse">प्रोफ़ाइल लोड हो रही है...</p></div>
         )}
         {activeTab === 'profile' && profileData && (
-          <div className="animate-fade-in-up space-y-4">
+          <div className="animate-fade-in-up space-y-5 mt-2">
             {/* User Data Card */}
-            <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex items-center gap-4">
-              <div className="w-16 h-16 bg-[#EEF4E8] rounded-full flex items-center justify-center text-[#1A6B3C] flex-shrink-0">
+            <div className="glass rounded-3xl p-5 shadow-lg border border-white/40 dark:border-white/10 flex items-center gap-4 hover-lift">
+              <div className="w-16 h-16 bg-gradient-to-br from-emerald-100 to-green-200 dark:from-emerald-900/50 dark:to-green-800/50 rounded-2xl flex items-center justify-center text-[#1A6B3C] dark:text-green-400 flex-shrink-0 shadow-inner border border-white/50 dark:border-gray-700">
                 <User size={32} />
               </div>
               <div className="flex-1">
-                <h2 className="font-black text-xl text-gray-800">{profileData.name}</h2>
-                <div className="text-sm font-medium text-gray-500 mb-1 flex items-center gap-1">
-                  <MapPin size={12}/> {profileData.village}, {profileData.district}
+                <h2 className="font-black text-xl text-gray-800 dark:text-gray-100">{profileData.name}</h2>
+                <div className="text-sm font-bold text-gray-500 dark:text-gray-400 mb-1.5 flex items-center gap-1">
+                  <MapPin size={14} className="text-green-600 dark:text-green-500"/> {profileData.village}, {profileData.district}
                 </div>
-                <div className="bg-orange-100 text-orange-800 text-xs px-2 py-0.5 rounded-full inline-block font-bold">
+                <div className="bg-gradient-to-r from-orange-100 to-yellow-100 dark:from-orange-900/30 dark:to-yellow-900/30 border border-orange-200 dark:border-orange-800/50 text-orange-800 dark:text-orange-400 text-xs px-3 py-1 rounded-full inline-block font-black shadow-sm">
                   {profileData.landSize} {profileData.landUnit}
                 </div>
               </div>
@@ -145,37 +149,37 @@ const ProfileScreen = () => {
            <div className="flex justify-center py-10"><p className="text-gray-500 font-bold animate-pulse">डेटा लोड हो रहा है...</p></div>
         )}
         {activeTab === 'land' && profileData && (
-          <div className="animate-fade-in-up space-y-4">
-             <div className="bg-[#1A6B3C] text-white rounded-3xl p-5 shadow-lg relative overflow-hidden flex items-center justify-between">
-               <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-bl-full pointer-events-none"></div>
-                <div>
-                  <h2 className="text-sm font-bold text-green-200 uppercase tracking-wider mb-1">खेत का आकार</h2>
-                  <h1 className="text-3xl font-black tracking-tight">{profileData.landSize} <span className="text-lg">Acres</span></h1>
+          <div className="animate-fade-in-up space-y-5 mt-2">
+             <div className="bg-gradient-to-br from-[#1A6B3C] to-[#0f4423] text-white rounded-[32px] p-6 shadow-2xl relative overflow-hidden flex items-center justify-between border border-white/10 hover-lift">
+               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-bl-full pointer-events-none blur-sm"></div>
+                <div className="relative z-10">
+                  <h2 className="text-xs font-black text-green-200 uppercase tracking-widest mb-1.5 opacity-80">खेत का आकार</h2>
+                  <h1 className="text-4xl font-black tracking-tight">{profileData.landSize} <span className="text-xl font-bold opacity-80">Acres</span></h1>
                 </div>
-                <Globe size={40} className="text-green-300 opacity-80" />
+                <Globe size={50} className="text-green-300 opacity-90 drop-shadow-lg relative z-10 animate-float" />
              </div>
 
-             <h3 className="font-bold text-[#1C2B1A] mt-6 px-1">भूमि की पूरी जानकारी</h3>
-             <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex flex-col gap-4">
-                <div className="flex justify-between border-b border-gray-50 pb-3">
-                   <div className="text-sm text-gray-500 font-bold">स्वामित्व (Ownership)</div>
-                   <div className="text-sm text-gray-800 font-bold">{profileData.landDetails?.ownership}</div>
+             <h3 className="font-extrabold text-[#1C2B1A] dark:text-gray-100 mt-6 px-1 text-lg">भूमि की पूरी जानकारी</h3>
+             <div className="glass rounded-3xl p-5 shadow-md border border-white/40 dark:border-white/10 flex flex-col gap-4">
+                <div className="flex justify-between border-b border-gray-200/50 dark:border-gray-700/50 pb-3">
+                   <div className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">स्वामित्व (Ownership)</div>
+                   <div className="text-sm text-gray-800 dark:text-gray-100 font-black">{profileData.landDetails?.ownership}</div>
                 </div>
-                <div className="flex justify-between border-b border-gray-50 pb-3">
-                   <div className="text-sm text-gray-500 font-bold">मिट्टी का प्रकार (Soil)</div>
-                   <div className="text-sm text-gray-800 font-bold">{profileData.landDetails?.soil}</div>
+                <div className="flex justify-between border-b border-gray-200/50 dark:border-gray-700/50 pb-3">
+                   <div className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">मिट्टी का प्रकार (Soil)</div>
+                   <div className="text-sm text-gray-800 dark:text-gray-100 font-black">{profileData.landDetails?.soil}</div>
                 </div>
-                <div className="flex justify-between border-b border-gray-50 pb-3">
-                   <div className="text-sm text-gray-500 font-bold">सिंचाई (Irrigation)</div>
-                   <div className="text-sm text-gray-800 font-bold">{profileData.landDetails?.irrigation}</div>
+                <div className="flex justify-between border-b border-gray-200/50 dark:border-gray-700/50 pb-3">
+                   <div className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">सिंचाई (Irrigation)</div>
+                   <div className="text-sm text-gray-800 dark:text-gray-100 font-black">{profileData.landDetails?.irrigation}</div>
                 </div>
                 <div className="flex justify-between">
-                   <div className="text-sm text-gray-500 font-bold">फसल इतिहास (History)</div>
-                   <div className="text-sm text-gray-800 font-bold max-w-[50%] text-right leading-tight">{profileData.landDetails?.history}</div>
+                   <div className="text-sm text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">फसल इतिहास (History)</div>
+                   <div className="text-sm text-gray-800 dark:text-gray-100 font-black max-w-[50%] text-right leading-tight">{profileData.landDetails?.history}</div>
                 </div>
              </div>
 
-             <h3 className="font-bold text-[#1C2B1A] mt-4 px-1 flex items-center gap-1">✨ AI Recommended Crops</h3>
+             <h3 className="font-extrabold text-[#1C2B1A] dark:text-gray-100 mt-6 px-1 text-lg flex items-center gap-1">✨ AI Recommended Crops</h3>
              <div className="flex gap-2 flex-wrap">
                {profileData.landDetails?.recommended?.map((crop, idx) => (
                  <span key={idx} className="bg-orange-50 text-orange-700 font-bold text-sm px-4 py-2 rounded-xl border border-orange-100 shadow-sm grow text-center">
@@ -191,45 +195,49 @@ const ProfileScreen = () => {
           <div className="flex justify-center py-10"><p className="text-gray-500 font-bold animate-pulse">कार्ड लोड हो रहा है...</p></div>
         )}
         {activeTab === 'idcard' && profileData && (
-          <div className="animate-fade-in-up flex flex-col items-center pt-2">
-            <div className="w-full max-w-[320px] bg-gradient-to-br from-[#1A6B3C] to-[#124a29] rounded-[24px] shadow-2xl p-6 relative overflow-hidden text-white border border-green-600/30">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full blur-2xl pointer-events-none translate-x-10 -translate-y-10"></div>
+          <div className="animate-fade-in-up flex flex-col items-center pt-4">
+            <div className="w-full max-w-[340px] bg-gradient-to-br from-[#0B4A23] to-[#128a42] rounded-[32px] shadow-[0_15px_40px_rgba(26,107,60,0.4)] p-7 relative overflow-hidden text-white border-2 border-emerald-300/40 animate-pulse-glow hover-lift">
+              {/* Holographic Effects */}
+              <div className="absolute top-0 right-0 w-48 h-48 bg-white/20 rounded-full blur-3xl pointer-events-none translate-x-12 -translate-y-12 mix-blend-overlay"></div>
+              <div className="absolute bottom-0 left-0 w-32 h-32 bg-yellow-400/20 rounded-full blur-2xl pointer-events-none -translate-x-10 translate-y-10 mix-blend-overlay"></div>
               
-              <div className="flex justify-between items-start mb-6 rounded-t-xl">
+              <div className="flex justify-between items-start mb-8 relative z-10 border-b border-white/20 pb-4">
                  <div>
-                   <h1 className="text-xl font-black tracking-wider">KhetSaathi</h1>
-                   <p className="text-[10px] text-green-200 tracking-widest uppercase font-bold">Smart Farmer ID</p>
+                   <h1 className="text-2xl font-black tracking-widest drop-shadow-md">KhetSaathi</h1>
+                   <p className="text-[10px] text-green-200 tracking-[0.2em] uppercase font-bold bg-black/20 inline-block px-2 py-0.5 rounded-full mt-1">Smart Farmer ID</p>
                  </div>
-                 <div className="opacity-80">
-                   <QrCode size={40} />
+                 <div className="bg-white p-1.5 rounded-xl shadow-inner rotate-3">
+                   <QrCode size={46} className="text-[#0B4A23]" />
                  </div>
               </div>
 
-              <div className="space-y-4 mb-6 relative z-10">
+              <div className="space-y-5 mb-8 relative z-10">
                 <div>
-                  <p className="text-[10px] text-green-300 uppercase font-black tracking-wider mb-0.5">Name</p>
-                  <p className="font-bold text-lg tracking-wide">{profileData.name}</p>
+                  <p className="text-[10px] text-emerald-200 uppercase font-black tracking-widest mb-1 opacity-80">Farmer Name</p>
+                  <p className="font-black text-2xl tracking-wide drop-shadow-md">{profileData.name}</p>
                 </div>
                 <div className="flex justify-between">
                   <div>
-                    <p className="text-[10px] text-green-300 uppercase font-black tracking-wider mb-0.5">ID No</p>
-                    <p className="font-mono text-sm tracking-widest">{profileData.id}</p>
+                    <p className="text-[10px] text-emerald-200 uppercase font-black tracking-widest mb-1 opacity-80">ID No.</p>
+                    <p className="font-mono font-bold text-sm bg-black/20 px-2 py-1 rounded w-fit tracking-widest">{profileData.id}</p>
                   </div>
-                  <div>
-                    <p className="text-[10px] text-green-300 uppercase font-black tracking-wider mb-0.5">Land</p>
-                    <p className="font-bold text-sm">{profileData.landSize} {profileData.landUnit}</p>
+                  <div className="text-right">
+                    <p className="text-[10px] text-emerald-200 uppercase font-black tracking-widest mb-1 opacity-80">Registered Land</p>
+                    <p className="font-bold text-lg">{profileData.landSize} <span className="text-xs">{profileData.landUnit}</span></p>
                   </div>
                 </div>
               </div>
               
-              <div className="pt-4 border-t border-green-700/50 flex justify-between items-center text-[10px] text-green-300 font-medium">
-                <span>Govt. Verified</span>
-                <span>Valid: 12/2028</span>
+              <div className="pt-4 border-t border-emerald-400/30 flex justify-between items-center text-xs font-bold relative z-10 bg-black/10 -mx-7 -mb-7 px-7 py-4 rounded-b-[32px]">
+                <span className="flex items-center gap-1.5 text-yellow-300">
+                  <CheckCircle size={14} /> Govt. Verified
+                </span>
+                <span className="text-emerald-100 opacity-90">Valid: 12/2028</span>
               </div>
             </div>
 
-            <button className="mt-8 bg-white border border-green-200 text-green-800 px-6 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-sm focus:scale-95 transition-transform">
-              <Download size={18} /> Download Card
+            <button className="mt-10 bg-white border border-green-200 text-green-800 px-8 py-3.5 rounded-full font-black text-sm flex items-center gap-2 shadow-xl hover:shadow-2xl hover:scale-105 transition-all">
+              <Download size={18} /> Download HD Card
             </button>
           </div>
         )}
@@ -339,6 +347,7 @@ const ProfileScreen = () => {
           </div>
         )}
 
+      </div>
       </div>
     </div>
   );

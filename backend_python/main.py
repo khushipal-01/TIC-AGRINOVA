@@ -1,5 +1,6 @@
 import os
 import json
+from cachetools import TTLCache
 from weather_service import fetch_real_time_weather, generate_weather_crop_suggestion
 try:
     from services.agmarknet_service import fetch_mandi_prices
@@ -146,8 +147,15 @@ async def get_profile(phone: str):
 # ----------------------------------------------------
 # 3. LEGACY DASHBOARD, SCHEMES & MANDI
 # ----------------------------------------------------
+DASHBOARD_CACHE = TTLCache(maxsize=100, ttl=300)
+MANDI_CACHE = TTLCache(maxsize=100, ttl=600)
+
 @app.get("/api/dashboard/{phone}")
 async def get_dashboard(phone: str, lang: str = "hi"):
+    cache_key = f"{phone}_{lang}"
+    if cache_key in DASHBOARD_CACHE:
+        return DASHBOARD_CACHE[cache_key]
+
     db = load_db()
     user = db.get(phone, {})
     user_city = user.get("city", "Delhi")
@@ -187,8 +195,7 @@ async def get_dashboard(phone: str, lang: str = "hi"):
             "title": "Optimal Conditions" if lang == "en" else "अनुकूल मौसम", 
             "description": "Good weather for field operations today." if lang == "en" else "खेत के कामों के लिए आज अच्छा मौसम है।"
         })
-        
-    return {
+    res = {
         "weather": real_weather,
         "alerts": alerts,
         "suggestion": ai_sug,
@@ -199,6 +206,9 @@ async def get_dashboard(phone: str, lang: str = "hi"):
             "date": "Today" if lang == "en" else "आज"
         }]
     }
+    
+    DASHBOARD_CACHE[cache_key] = res
+    return res
 
 @app.get("/api/schemes")
 async def get_schemes(lang: str = "hi"):
@@ -214,6 +224,9 @@ async def get_schemes(lang: str = "hi"):
 
 @app.get("/api/mandi")
 async def get_mandi_prices(state: str = None, commodity: str = None, lang: str = "hi"):
+    cache_key = f"{state}_{commodity}_{lang}"
+    if cache_key in MANDI_CACHE:
+        return MANDI_CACHE[cache_key]
     
     # Simple translation dictionary
     crop_translations = {
@@ -267,18 +280,20 @@ async def get_mandi_prices(state: str = None, commodity: str = None, lang: str =
                 chartData.append(base_price + variance - (i*5)) # Slight downward trend into past, random variance
             chartData[-1] = base_price # Ensure today's is exact
 
-            return {
+            res = {
                 "last_updated": last_updated,
                 "market": market,
                 "commodities": commodities,
                 "chartData": chartData
             }
+            MANDI_CACHE[cache_key] = res
+            return res
     except Exception as e:
         print(f"Error serving real mandi prices: {e}")
         
     # Fallback response
     if lang == "en":
-        return {
+        res = {
              "last_updated": "Today 10:30 AM", "market": "Indore [Mock]",
              "commodities": [
                  {"name": "Wheat", "price": 2180, "volume": "1,240 qnt", "trend": "+2.1%", "quality": "FAQ"},
@@ -286,14 +301,17 @@ async def get_mandi_prices(state: str = None, commodity: str = None, lang: str =
              ],
              "chartData": [1980, 2020, 1990, 2050, 2100, 2135, 2180]
         }
-    return {
-         "last_updated": "आज 10:30 AM", "market": "इंदौर [Mock]",
-         "commodities": [
-             {"name": "गेहूँ", "price": 2180, "volume": "1,240 क्विंटल", "trend": "+2.1%", "quality": "FAQ"},
-             {"name": "सोयाबीन", "price": 4600, "volume": "2,100 क्विंटल", "trend": "+1.2%", "quality": "FAQ"}
-         ],
-         "chartData": [1980, 2020, 1990, 2050, 2100, 2135, 2180]
-    }
+    else:
+        res = {
+             "last_updated": "आज 10:30 AM", "market": "इंदौर [Mock]",
+             "commodities": [
+                 {"name": "गेहूँ", "price": 2180, "volume": "1,240 क्विंटल", "trend": "+2.1%", "quality": "FAQ"},
+                 {"name": "सोयाबीन", "price": 4600, "volume": "2,100 क्विंटल", "trend": "+1.2%", "quality": "FAQ"}
+             ],
+             "chartData": [1980, 2020, 1990, 2050, 2100, 2135, 2180]
+        }
+    MANDI_CACHE[cache_key] = res
+    return res
 
 # ----------------------------------------------------
 # 4. VISION / SCANNERS

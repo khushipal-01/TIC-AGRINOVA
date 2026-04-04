@@ -149,8 +149,11 @@ const LoginScreen = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5EE] flex flex-col items-center justify-center p-4 sm:p-6 relative pb-10">
+    <div className="min-h-screen bg-theme-main flex flex-col items-center justify-center p-4 sm:p-6 relative pb-10">
+      <div className="absolute inset-0 bg-theme-overlay"></div>
+      
       {/* Toast Notification */}
+      <div className="relative z-10 w-full flex flex-col items-center justify-center">
       {showToast && (
         <div className="absolute top-12 z-50 left-1/2 -translate-x-1/2 bg-[#1A6B3C] text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 animate-bounce w-max">
           <CheckCircle2 size={18} className="text-[#52C47A]" />
@@ -160,13 +163,13 @@ const LoginScreen = () => {
 
       {/* Header */}
       <div className="w-full max-w-xl mx-auto flex items-center justify-center mb-8 gap-3 mt-4">
-        <div className="bg-[#1A6B3C] p-2 rounded-xl">
+        <div className="bg-[#1A6B3C] p-2 rounded-xl shadow-lg">
           <Leaf className="text-white" size={28} />
         </div>
-        <h1 className="text-3xl font-bold text-[#1C2B1A] tracking-wide">KhetSaathi</h1>
+        <h1 className="text-4xl font-black text-white tracking-wide drop-shadow-md">KhetSaathi</h1>
       </div>
 
-      <div className="w-full max-w-xl mx-auto bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100 relative overflow-hidden">
+      <div className="w-full max-w-xl mx-auto glass rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden animate-fade-scale">
         {step === 'phone' && (
           <form onSubmit={handlePhoneSubmit} className="w-full animate-fade-in-up">
             <h2 className="text-2xl font-black text-[#1C2B1A] mb-2">लॉगिन / रजिस्टर</h2>
@@ -180,7 +183,7 @@ const LoginScreen = () => {
                 <input
                   type="tel"
                   maxLength="10"
-                  className="w-full bg-transparent px-4 py-4 outline-none text-lg tracking-widest font-bold"
+                  className="w-full bg-transparent px-4 py-4 outline-none text-lg text-gray-900 tracking-widest font-bold"
                   placeholder="9876543210"
                   value={phone}
                   onChange={(e) => {
@@ -252,7 +255,7 @@ const LoginScreen = () => {
                 <Lock size={20} className="text-gray-400" />
                 <input
                   type="password"
-                  className="w-full bg-transparent px-3 py-4 outline-none text-lg font-bold tracking-widest"
+                  className="w-full bg-transparent px-3 py-4 outline-none text-gray-900 text-lg font-bold tracking-widest"
                   placeholder="••••"
                   value={password}
                   onChange={(e) => { setPassword(e.target.value); setError(''); }}
@@ -281,7 +284,7 @@ const LoginScreen = () => {
                 <Lock size={20} className="text-gray-400" />
                 <input
                   type="password"
-                  className="w-full bg-transparent px-3 py-3 outline-none text-lg font-bold tracking-widest"
+                  className="w-full bg-transparent px-3 py-3 outline-none text-gray-900 text-lg font-bold tracking-widest"
                   placeholder="••••"
                   value={password}
                   onChange={(e) => { setPassword(e.target.value); setError(''); }}
@@ -295,7 +298,7 @@ const LoginScreen = () => {
                 <Lock size={20} className="text-gray-400" />
                 <input
                   type="password"
-                  className="w-full bg-transparent px-3 py-3 outline-none text-lg font-bold tracking-widest"
+                  className="w-full bg-transparent px-3 py-3 outline-none text-gray-900 text-lg font-bold tracking-widest"
                   placeholder="••••"
                   value={confirmPassword}
                   onChange={(e) => { setConfirmPassword(e.target.value); setError(''); }}
@@ -394,9 +397,10 @@ const LoginScreen = () => {
         )}
       </div>
 
-      <div className="absolute bottom-6 flex items-center justify-center gap-2 text-[#1C2B1A]/40 text-xs font-bold uppercase tracking-widest">
+      <div className="absolute bottom-6 flex items-center justify-center gap-2 text-white/70 text-xs font-bold uppercase tracking-widest drop-shadow-md z-10">
         <Leaf size={14} />
         <span>Made for Indian Farmers</span>
+      </div>
       </div>
     </div>
   );

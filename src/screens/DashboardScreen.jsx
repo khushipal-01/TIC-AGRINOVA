@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
 
 const API_BASE = window.location.origin.includes('localhost') ? 'http://localhost:8000' : '';
 
@@ -52,10 +52,13 @@ const DashboardScreen = () => {
   ];
 
   return (
-    <div className="flex flex-col h-full transition-colors">
-      <Navbar title={session ? `नमस्ते, ${session.name.split(' ')[0]}` : 'Dashboard'} />
+    <div className="flex flex-col h-full transition-colors bg-theme-dashboard relative pb-20">
+      <div className="absolute inset-0 bg-theme-overlay/80 backdrop-blur-sm z-0"></div>
       
-      {/* Scrollable Content inside max-width container for desktop scaling */}
+      <div className="relative z-10 flex flex-col h-full w-full animate-slide-up">
+        <Navbar title={session ? `नमस्ते, ${session.name.split(' ')[0]}` : 'Dashboard'} />
+        
+        {/* Scrollable Content inside max-width container for desktop scaling */}
       <div className="flex-1 w-full">
         <div className="max-w-7xl mx-auto p-4 md:p-6 w-full space-y-6">
 
@@ -63,7 +66,7 @@ const DashboardScreen = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
             
             {/* User Info Card */}
-            <div className="bg-[#1A6B3C] rounded-[32px] p-6 text-white relative overflow-hidden shadow-lg h-full flex flex-col justify-between">
+            <div className="bg-gradient-to-br from-[#1A6B3C] to-[#0f4423] rounded-[32px] p-6 text-white relative overflow-hidden shadow-2xl border border-white/10 h-full flex flex-col justify-between hover-lift animate-fade-scale" style={{animationDelay: '0.1s'}}>
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-bl-full pointer-events-none"></div>
               <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-black/10 rounded-tr-full pointer-events-none"></div>
               
@@ -97,7 +100,7 @@ const DashboardScreen = () => {
             </div>
 
             {/* Dynamic Weather Card */}
-            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-[32px] p-6 text-white shadow-lg relative overflow-hidden h-full flex justify-between items-center">
+            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-[32px] p-6 text-white shadow-lg relative overflow-hidden h-full flex justify-between items-center hover-lift animate-fade-scale" style={{animationDelay: '0.2s'}}>
               <div className="absolute inset-0 bg-white/5 backdrop-blur-sm"></div>
               
               <div className="relative z-10 w-full mb-2">
@@ -110,7 +113,7 @@ const DashboardScreen = () => {
                 
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-3">
-                    <CloudSun size={54} className="text-yellow-300 drop-shadow-md" />
+                    <CloudSun size={54} className="text-yellow-300 drop-shadow-md animate-float" />
                     <div>
                       <h1 className="text-5xl font-black drop-shadow-lg leading-tight tracking-tighter">
                         {dashboardData?.weather?.current_temp || '--'}°C
@@ -137,7 +140,7 @@ const DashboardScreen = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             
             {/* Aaj Kya Kare (Most Useful) */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl p-5 border border-blue-100 dark:border-blue-800 shadow-sm flex flex-col justify-between">
+            <div className="glass bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl p-5 border border-blue-100 dark:border-blue-800 shadow-sm flex flex-col justify-between hover-lift">
                <h3 className="text-sm font-bold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
                  <Info size={16}/> आज क्या करें?
                </h3>
@@ -148,7 +151,7 @@ const DashboardScreen = () => {
             </div>
 
             {/* Hourly & Danger Alerts */}
-            <div className="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between space-y-3">
+            <div className="glass bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col justify-between space-y-3 hover-lift">
                
                {/* Danger Alert */}
                <div className="bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500 rounded-lg p-3 flex gap-3 text-red-800 dark:text-red-300 items-center">
@@ -174,7 +177,7 @@ const DashboardScreen = () => {
             </div>
 
             {/* Water Indicator & Weekly Planning */}
-            <div className="bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm space-y-4">
+            <div className="glass bg-white dark:bg-gray-800 rounded-3xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm space-y-4 hover-lift">
                {/* Water Requirement */}
                <div>
                   <h3 className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2 mb-2">
@@ -214,7 +217,7 @@ const DashboardScreen = () => {
                 <button 
                   key={i}
                   onClick={() => navigate(action.path)}
-                  className="bg-white dark:bg-gray-800 rounded-[28px] p-5 flex flex-col items-center justify-center gap-3 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-all transform hover:-translate-y-1 group"
+                  className="glass bg-white dark:bg-gray-800 rounded-[28px] p-5 flex flex-col items-center justify-center gap-3 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-xl hover:border-blue-500/30 transition-all transform hover:-translate-y-2 group"
                 >
                   <div className={`p-4 rounded-[20px] ${action.color} group-hover:scale-110 transition-transform`}>
                     {action.icon}
@@ -226,7 +229,7 @@ const DashboardScreen = () => {
           </div>
 
           {/* AI Score Card */}
-          <div className="bg-gradient-to-br from-indigo-900 to-purple-900 rounded-[32px] p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+          <div className="bg-gradient-to-br from-indigo-900 to-purple-900 rounded-[32px] p-6 md:p-8 text-white shadow-xl relative overflow-hidden hover-lift">
             <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl"></div>
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/20 rounded-full blur-2xl"></div>
             
@@ -245,7 +248,7 @@ const DashboardScreen = () => {
               </div>
               
               <div className="shrink-0 flex items-center justify-center">
-                 <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border-4 border-emerald-400 p-2 shadow-[0_0_30px_rgba(52,211,153,0.3)] flex flex-col justify-center items-center relative">
+                 <div className="glass-dark animate-float w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-emerald-400 p-2 animate-pulse-glow flex flex-col justify-center items-center relative">
                     <div className="absolute -top-2 bg-emerald-500 text-white text-[10px] uppercase font-bold py-0.5 px-2 rounded-full shadow-lg">{t('excellent')}</div>
                     <span className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-emerald-300 to-emerald-500">94</span>
                     <span className="text-xs text-emerald-200 font-bold uppercase mt-1">/ 100</span>
@@ -281,7 +284,9 @@ const DashboardScreen = () => {
                       strokeWidth={4} 
                       dot={{ r: 5, fill: '#3b82f6', stroke: 'white', strokeWidth: 2 }} 
                       activeDot={{ r: 8, stroke: 'rgba(59, 130, 246, 0.3)', strokeWidth: 4 }} 
-                    />
+                    >
+                      <LabelList dataKey="temp" position="top" style={{ fill: '#3b82f6', fontWeight: 'bold', fontSize: '12px' }} formatter={(val) => `${val}°C`} />
+                    </Line>
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -354,6 +359,7 @@ const DashboardScreen = () => {
           </div>
 
         </div>
+      </div>
       </div>
     </div>
   );
