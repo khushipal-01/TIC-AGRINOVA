@@ -2,8 +2,11 @@ import React, { useState, useRef, useCallback } from 'react';
 import Navbar from '../components/Navbar';
 import { Camera, Image as ImageIcon, Loader2, AlertCircle, CheckCircle2, PhoneCall, X } from 'lucide-react';
 import Webcam from 'react-webcam';
+import { useAppContext } from '../context/AppContext';
+import { sendSystemNotification } from '../utils/notifications';
 
 const DiseaseScreen = () => {
+  const { t, language } = useAppContext();
   const [analyzing, setAnalyzing] = useState(false);
   const [result, setResult] = useState(null);
   const [imagePreview, setImagePreview] = useState("https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=400");
@@ -21,7 +24,7 @@ const DiseaseScreen = () => {
       const formData = new FormData();
       formData.append('file', file);
 
-      const response = await fetch('http://localhost:8000/predict', {
+      const response = await fetch('/predict', {
         method: 'POST',
         body: formData,
       });
@@ -43,6 +46,9 @@ const DiseaseScreen = () => {
       setTimeout(() => {
         setResult(formattedResult);
         setAnalyzing(false);
+        sendSystemNotification(t('ai_analyzing').replace('...', '') + ' ' + formattedResult.name, {
+          body: `${formattedResult.treatment.chemical}`
+        });
       }, 500);
 
     } catch (err) {
@@ -96,7 +102,7 @@ const DiseaseScreen = () => {
 
   return (
     <div className="flex flex-col h-full bg-[#F5F5EE] dark:bg-gray-950 min-h-screen pb-6 transition-colors">
-      <Navbar title="फसल रोग डिटेक्शन" />
+      <Navbar title={t('crop_disease') || "फसल रोग डिटेक्शन"} />
 
       {isWebcamActive && (
         <div className="fixed inset-0 z-50 bg-black flex flex-col pt-[calc(env(safe-area-inset-top)+1rem)] pb-[calc(env(safe-area-inset-bottom)+2rem)]">
@@ -139,8 +145,8 @@ const DiseaseScreen = () => {
           <div className="animate-fade-in-up h-full flex flex-col justify-center mt-10">
             <div className="border-4 border-dashed border-primary/30 dark:border-primary/50 rounded-3xl h-64 flex flex-col items-center justify-center bg-white/50 dark:bg-gray-900/50 mb-8 relative overflow-hidden transition-colors">
               <Camera size={48} className="text-primary/50 dark:text-primary mb-3" />
-              <p className="text-[#1C2B1A] dark:text-gray-100 font-bold text-lg">फसल की फोटो लो</p>
-              <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">या गैलरी से चुनें</p>
+              <p className="text-[#1C2B1A] dark:text-gray-100 font-bold text-lg">{t('capture_photo')}</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">{t('gallery')}</p>
             </div>
 
             <input 
@@ -158,14 +164,14 @@ const DiseaseScreen = () => {
                 className="flex-1 bg-primary text-white py-4 rounded-2xl font-bold flex flex-col items-center gap-2 shadow-sm focus:scale-95 transition-transform hover:bg-secondary"
               >
                 <Camera size={24} />
-                <span>कैमरा खोलें</span>
+                <span>{t('open_camera')}</span>
               </button>
               <button 
                 onClick={triggerGallery}
                 className="flex-1 bg-white dark:bg-gray-800 border-2 border-primary text-primary dark:text-accent py-4 rounded-2xl font-bold flex flex-col items-center gap-2 shadow-sm focus:scale-95 transition-transform hover:bg-green-50 dark:hover:bg-gray-700"
               >
                 <ImageIcon size={24} />
-                <span>गैलरी से चुनें</span>
+                <span>{t('gallery')}</span>
               </button>
             </div>
           </div>
@@ -181,7 +187,7 @@ const DiseaseScreen = () => {
               </div>
             </div>
             <h3 className="mt-8 text-xl font-bold text-gray-900 dark:text-gray-100 tracking-wide animate-pulse">
-              AI analyze कर रहा है...
+              {t('ai_analyzing')}
             </h3>
             <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm">कृपया प्रतीक्षा करें</p>
           </div>
@@ -224,7 +230,7 @@ const DiseaseScreen = () => {
               <div className="absolute top-0 right-0 w-16 h-16 bg-primary/10 rounded-bl-full pointer-events-none"></div>
               <div className="flex items-center gap-2 mb-3">
                 <CheckCircle2 className="text-primary dark:text-accent" size={20} />
-                <h3 className="font-bold text-gray-900 dark:text-gray-100 text-lg">उपचार (Treatment)</h3>
+                <h3 className="font-bold text-gray-900 dark:text-gray-100 text-lg">{t('treatment')}</h3>
               </div>
               
               <div className="bg-white dark:bg-gray-800 rounded-xl p-3 grid grid-cols-2 gap-y-3 gap-x-2 text-sm border border-gray-100 dark:border-gray-700">
@@ -253,7 +259,7 @@ const DiseaseScreen = () => {
             <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-400 dark:border-yellow-600/50 rounded-xl p-3 flex gap-3 items-center mb-4 shadow-sm transition-colors">
               <AlertCircle className="text-yellow-600 dark:text-yellow-500 shrink-0" size={20} />
               <p className="text-sm font-semibold text-yellow-800 dark:text-yellow-300">
-                <span className="font-bold text-red-600 dark:text-red-400">नकली दवाई अलर्ट —</span> Verified dealer या ऑनलाइन खरीदें
+                <span className="font-bold text-red-600 dark:text-red-400">{t('fake_alert')} —</span> Verified dealer या ऑनलाइन खरीदें
               </p>
             </div>
 
@@ -261,7 +267,7 @@ const DiseaseScreen = () => {
             {result.buy_links && result.buy_links.length > 0 && (
               <div className="mb-6">
                 <h3 className="font-bold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
-                   सस्ते और सुरक्षित कीटनाशक खरीदें
+                   {t('medicines')}
                 </h3>
                 <div className="flex gap-2">
                   {result.buy_links.map((link, idx) => (
@@ -283,13 +289,13 @@ const DiseaseScreen = () => {
             <div className="space-y-3">
                <button className="w-full bg-primary text-white py-3.5 rounded-xl font-bold shadow-sm hover:bg-secondary transition flex items-center justify-center gap-2">
                 <PhoneCall size={18} />
-                दुकानदार से बात करें
+                {t('dealer_call')}
               </button>
               <button 
                 onClick={() => setResult(null)}
                 className="w-full bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 py-3.5 rounded-xl font-bold shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition"
               >
-                Expert से Confirm करें — Free
+                {t('expert_confirm')}
               </button>
             </div>
           </div>

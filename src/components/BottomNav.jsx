@@ -9,6 +9,7 @@ const BottomNav = () => {
 
   const navItems = [
     { id: 'dashboard', label: t('home'), path: '/dashboard' },
+    { id: 'crop_advisor', label: t('crop_advisor').split(' ')[0], path: '/crop-recommend' }, // using the emoji part to be small if needed, but the label handles emoji too
     { id: 'voice', label: t('voice'), path: '/voice' },
     { id: 'disease', label: t('scan'), path: '/disease' },
     { id: 'mandi', label: t('mandi'), path: '/mandi' },

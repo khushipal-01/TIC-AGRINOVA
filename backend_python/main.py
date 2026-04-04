@@ -158,6 +158,40 @@ async def get_profile(phone: str):
 DASHBOARD_CACHE = TTLCache(maxsize=100, ttl=300)
 MANDI_CACHE = TTLCache(maxsize=100, ttl=600)
 
+class CropReq(BaseModel):
+    phone: str = None
+    nitrogen: str
+    phosphorus: str
+    potassium: str
+    ph: str
+    city: str = None
+    lang: str = "hi"
+
+@app.post("/api/crop-recommend")
+async def get_crop_recommendation(req: CropReq):
+    try:
+        from services.crop_service import generate_crop_recommendation
+    except ImportError:
+        from backend_python.services.crop_service import generate_crop_recommendation
+        
+    city = req.city
+    if not city and req.phone:
+        db = load_db()
+        user = db.get(req.phone, {})
+        city = user.get("city", "Delhi")
+    elif not city:
+        city = "Delhi"
+        
+    soil_data = {
+        "n": req.nitrogen,
+        "p": req.phosphorus,
+        "k": req.potassium,
+        "ph": req.ph
+    }
+    
+    recommendations = generate_crop_recommendation(soil_data, city, req.lang)
+    return {"status": "success", "recommendations": recommendations}
+
 @app.get("/api/dashboard/{phone}")
 async def get_dashboard(phone: str, lang: str = "hi"):
     cache_key = f"{phone}_{lang}"

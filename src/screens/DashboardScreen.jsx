@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import { 
   CloudSun, Sun, MapPin, ThermometerSun, Calendar, AlertTriangle, Info,
-  Leaf, Mic, QrCode, TrendingUp, BellRing, ChevronRight, CheckCircle2, Factory, FileText, Droplets, Users, Activity, ShoppingCart
+  Leaf, Mic, QrCode, TrendingUp, BellRing, ChevronRight, CheckCircle2, Factory, FileText, Droplets, Users, Activity, ShoppingCart, Beaker
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
@@ -73,7 +73,7 @@ const DashboardScreen = () => {
               <div className="relative z-10 space-y-4">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h2 className="text-sm font-bold text-green-200 uppercase tracking-wider mb-1">आपकी प्रोफाइल</h2>
+                    <h2 className="text-sm font-bold text-green-200 uppercase tracking-wider mb-1">{t('your_profile')}</h2>
                     <h1 className="text-3xl font-black">{session?.name}</h1>
                   </div>
                   <div className="bg-white/20 px-3 py-1.5 rounded-full flex items-center gap-1 backdrop-blur-sm">
@@ -84,15 +84,15 @@ const DashboardScreen = () => {
 
                 <div className="flex gap-4 pt-4 border-t border-green-700/50">
                   <div>
-                    <p className="text-[10px] text-green-300 font-bold uppercase">फसल</p>
+                    <p className="text-[10px] text-green-300 font-bold uppercase">{t('crop')}</p>
                     <p className="font-bold text-lg">{session?.crop}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] text-green-300 font-bold uppercase">खेत</p>
+                    <p className="text-[10px] text-green-300 font-bold uppercase">{t('land')}</p>
                     <p className="font-bold text-lg">{session?.land}</p>
                   </div>
                   <div className="ml-auto text-right">
-                    <p className="text-[10px] text-green-300 font-bold uppercase">आय / मुनाफा</p>
+                    <p className="text-[10px] text-green-300 font-bold uppercase">{t('income_profit')}</p>
                     <p className="font-black text-lg text-yellow-300">₹{session?.income} / ₹{session?.profit}</p>
                   </div>
                 </div>
@@ -142,11 +142,11 @@ const DashboardScreen = () => {
             {/* Aaj Kya Kare (Most Useful) */}
             <div className="glass bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl p-5 border border-blue-100 dark:border-blue-800 shadow-sm flex flex-col justify-between hover-lift">
                <h3 className="text-sm font-bold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
-                 <Info size={16}/> आज क्या करें?
+                 <Info size={16}/> {t('what_to_do')}
                </h3>
                <div className="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-blue-50 dark:border-blue-900/50">
-                 <p className="text-lg font-black text-gray-800 dark:text-gray-100">आज पानी देने की ज़रूरत नहीं 🌧️</p>
-                 <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mt-1">खेत के काम के लिए अच्छा दिन है ✅</p>
+                 <p className="text-lg font-black text-gray-800 dark:text-gray-100">{t('no_need_water')}</p>
+                 <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mt-1">{t('good_day_farm')}</p>
                </div>
             </div>
 
@@ -157,20 +157,20 @@ const DashboardScreen = () => {
                <div className="bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500 rounded-lg p-3 flex gap-3 text-red-800 dark:text-red-300 items-center">
                   <AlertTriangle className="shrink-0" size={20} />
                   <div>
-                    <p className="text-sm font-bold">आंधी का अलर्ट 🔴</p>
-                    <p className="text-xs">दोपहर बाद तेज हवाएं: फसल को कवर करें!</p>
+                    <p className="text-sm font-bold">{t('storm_alert')}</p>
+                    <p className="text-xs">{t('storm_desc')}</p>
                   </div>
                </div>
 
                {/* Hourly Guide */}
                <div className="flex justify-between items-center bg-gray-50 dark:bg-gray-900/50 rounded-xl p-2 px-4 shadow-inner text-sm mt-2">
                  <div className="text-center">
-                    <p className="font-bold text-gray-800 dark:text-gray-200">सुबह</p>
+                    <p className="font-bold text-gray-800 dark:text-gray-200">{t('morning')}</p>
                     <p className="text-xs text-green-600 dark:text-green-400 font-bold">Spraying 🌿</p>
                  </div>
                  <div className="h-8 w-px bg-gray-200 dark:bg-gray-700"></div>
                  <div className="text-center">
-                    <p className="font-bold text-gray-800 dark:text-gray-200">दोपहर</p>
+                    <p className="font-bold text-gray-800 dark:text-gray-200">{t('afternoon')}</p>
                     <p className="text-xs text-orange-500 dark:text-orange-400 font-bold">Avoid Heat ☀️</p>
                  </div>
                </div>
@@ -181,7 +181,7 @@ const DashboardScreen = () => {
                {/* Water Requirement */}
                <div>
                   <h3 className="text-sm font-bold text-gray-700 dark:text-gray-300 flex items-center gap-2 mb-2">
-                     <Droplets className="text-blue-500" size={16}/> सिंचाई (Water Need)
+                     <Droplets className="text-blue-500" size={16}/> {t('water_need')}
                   </h3>
                   <div className="flex bg-gray-100 dark:bg-gray-900 rounded-full h-8 overflow-hidden relative shadow-inner">
                     <div className="w-1/3 bg-red-400 text-white text-[10px] flex items-center justify-center font-bold">Low ❌</div>
@@ -197,10 +197,10 @@ const DashboardScreen = () => {
                {/* Weekly Plan */}
                <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-xl border border-green-100 dark:border-green-800/30">
                   <h4 className="text-xs font-bold text-green-800 dark:text-green-400 flex items-center gap-1 mb-1">
-                    <Calendar size={12}/> Weekly Plan
+                    <Calendar size={12}/> {t('weekly_plan_title')}
                   </h4>
                   <p className="text-xs text-green-700 dark:text-green-300 font-medium">
-                     "আগले 3 दिन खेती के लिए बढ़िया हैं। 2 दिन बाद बारिश आ सकती है - काम जल्दी निपटाएं।"
+                     {t('weekly_plan_desc')}
                   </p>
                </div>
             </div>
@@ -313,14 +313,28 @@ const DashboardScreen = () => {
           <div className="bg-gradient-to-r from-emerald-100 dark:from-emerald-900/40 to-green-50 dark:to-green-900/10 border-l-4 border-[#1A6B3C] rounded-2xl p-5 shadow-sm relative overflow-hidden flex flex-col sm:flex-row justify-between items-center gap-4 cursor-pointer hover:shadow-md transition-all mt-4" onClick={() => navigate('/store')}>
             <ShoppingCart className="absolute -right-6 -bottom-6 text-emerald-200 dark:text-emerald-500/20 opacity-50" size={120} />
             <div className="relative z-10 w-full sm:w-auto text-left">
-              <span className="bg-[#1A6B3C] text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Product Store</span>
-              <h3 className="text-xl md:text-2xl font-black text-emerald-900 dark:text-emerald-300 mb-1">KhetSaathi Bazaar</h3>
-              <p className="text-emerald-800 dark:text-emerald-400 text-sm font-medium pr-10 md:pr-0">Buy certified products directly from top agricultural brands.</p>
+              <span className="bg-[#1A6B3C] text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">{t('product_store') || 'Store'}</span>
+              <h3 className="text-xl md:text-2xl font-black text-emerald-900 dark:text-emerald-300 mb-1">{t('bazaar_title') || 'Krishi Bazaar'}</h3>
+              <p className="text-emerald-800 dark:text-emerald-400 text-sm font-medium pr-10 md:pr-0">{t('bazaar_desc') || 'Buy authentic seeds and fertilizers'}</p>
             </div>
             <button className="relative z-10 bg-[#1A6B3C] hover:bg-[#15532d] text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-colors w-full sm:w-auto justify-center flex-shrink-0 shadow-md">
-               Visit Bazaar <ChevronRight size={18} />
+               {t('visit_bazaar') || 'Visit'} <ChevronRight size={18} />
             </button>
           </div>
+
+          {/* Crop Advisor Banner */}
+          <div className="bg-gradient-to-r from-blue-100 dark:from-blue-900/40 to-cyan-50 dark:to-cyan-900/10 border-l-4 border-blue-500 rounded-2xl p-5 shadow-sm relative overflow-hidden flex flex-col sm:flex-row justify-between items-center gap-4 cursor-pointer hover:shadow-md transition-all mt-4" onClick={() => navigate('/crop-recommend')}>
+            <Beaker className="absolute -right-6 -bottom-6 text-blue-200 dark:text-blue-500/20 opacity-50" size={120} />
+            <div className="relative z-10 w-full sm:w-auto text-left">
+              <span className="bg-blue-500 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">{language === 'hi' ? 'स्मार्ट एआई' : 'Smart AI'}</span>
+              <h3 className="text-xl md:text-2xl font-black text-blue-900 dark:text-blue-300 mb-1">{language === 'hi' ? 'फसल सलाहकार (Crop Advisor)' : 'Crop Advisor'}</h3>
+              <p className="text-blue-800 dark:text-blue-400 text-sm font-medium pr-10 md:pr-0">{language === 'hi' ? 'मिट्टी के आधार पर सर्वश्रेष्ठ फसल जानें' : 'Find top crops based on soil nutrients'}</p>
+            </div>
+            <button className="relative z-10 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-colors w-full sm:w-auto justify-center flex-shrink-0 shadow-md">
+               {language === 'hi' ? 'शुरू करें' : 'Start'} <ChevronRight size={18} />
+            </button>
+          </div>
+
           {/* Dynamic Feed (Alerts & Tasks) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
             

@@ -1,76 +1,111 @@
-# KhetSaathi (खेत साथी) 🌾
+# Khet Saathi (खेत साथी) 🌾
+*A Next-Generation Digital Ecosystem for Indian Farmers*
 
-KhetSaathi is an advanced, AI-powered agricultural tech platform designed specifically for Indian farmers. It bridging the gap between modern technology and traditional farming by providing real-time data, expert consultations, and voice-assisted problem-solving—all accessible in both Hindi and English.
+**Khet Saathi** (developed as part of the **TIC-AGRINOVA** initiative) is an advanced, AI-driven agricultural platform designed from the ground up to empower Indian farmers. By bridging the gap between cutting-edge technology and grassroots farming, Khet Saathi provides real-time, hyper-local insights directly to the farmer's smartphone in both **Hindi** and **English**.
 
+This platform moves beyond simple data display, functioning as an intelligent "Agronomist in your pocket." 
 
-## 🌟 Key Features
+---
 
-* **🎙️ AI Voice & Text Assistant:** A smart Gemini 2.5-powered ChatGPT-style assistant tailored for Agronomy. Farmers can ask localized questions directly in Hindi or English and get immediate audio/text responses.
-* **📈 Real-Time Mandi Prices (AGMARKNET Integration):** Live access to crop pricing across Indian APMC Mandis using the official Data.gov.in AGMARKNET dataset.
-* **🌦️ Dynamic Weather Intelligence:** Integrated OpenWeather map forecasts. Provides crucial 5-day trending graphs and AI-generated task suggestions based on current weather patterns (e.g., "Postpone spraying due to rain").
-* **🧑‍🔬 Agronomist Expert Panel:** Complete consultation portal allowing farmers to book sessions, chat, or call certified agricultural experts.
-* **🩺 Crop Disease & Pesticide Scanners:** (Vision AI module) Identifies plant diseases and authenticates pesticide batches from a simple phone scan. Includes a fully integrated **Live WebCam module** for unhindered direct photo captures directly from the browser!
-* **📋 Government Schemes Board:** Aggregates live data and status tracking for crucial schemes like PM-KISAN, KCC, and PMFBY.
-* **🌐 Full Bilingual Support:** Seamless UI toggle between English and conversational Hindi to ensure digital inclusivity for rural India.
+## 🚀 Core Features
 
-## 🛠️ Technology Stack
+### 🌱 AI Crop Advisor (फसल सलाहकार)
+* **Smart Recommendations:** Input your soil's N, P, K, and pH values, and the AI evaluates current weather conditions to suggest the most profitable and suitable crops.
+* **Soil Health Index:** Get continuous feedback on your soil's macro-nutrient balance and long-term viability.
 
-* **Frontend:** React (Vite), Tailwind CSS, Context API, Lucide Icons, Recharts
-* **Backend:** Python, FastAPI, Uvicorn 
-* **AI & Machine Learning:** Google Gemini 2.5 Flash API (LLM Contextualization)
-* **APIs:** 
-  * `AGMARKNET (Data.gov.in)` for Market Prices
-  * `OpenWeather API` for real-time tracking
-* **Design Aesthetic:** Glassmorphism UI, Responsive Mobile-First Architecture, Dynamic Dark/Light mode support.
+### 🦠 Crop Disease Detection & Treatment (बीमारी जाँच)
+* **Live Camera Scanning:** Capture photos of diseased leaves directly from your browser.
+* **Dual-Engine AI Analysis:** Powered by advanced Gemini Vision models (and integrated with specialized agricultural APIs) to diagnose pests, nutrient deficiencies, and diseases.
+* **Actionable Cures:** Instantly receive treatment plans and direct links to authentic pesticides.
 
-## 🚀 Getting Started
+### 📈 Smart Mandi Prices & Analytics (मंडी भाव)
+* **Live AGMARKNET Integration:** Fetch real-time market prices for hundreds of crops across Indian APMC Mandis.
+* **7-Day Trend Analysis:** Visual graphs plotting price fluctuations over the past week.
+* **Profit Calculator & AI Alerts:** The AI combines weather forecasts and price trends to advise you whether to *sell now* or *hold*, helping maximize profits.
+
+### 🗣️ Multilingual Voice Assistant (वॉइस असिस्टेंट)
+* **Talk to Your App:** Ask agricultural questions verbally in Hindi or English.
+* **Deep Agronomy Context:** Powered by Gemini 2.5, the assistant understands local farming terminologies and delivers crisp, accurate, text-to-speech enabled advice.
+
+### 🛍️ Khet Saathi Bazaar (खेत साथी बाज़ार)
+* **Verified Store:** Purchase authentic seeds, fertilizers, and equipment.
+* **Fake Product Alerts:** Built-in verification warnings to protect farmers from counterfeit agricultural inputs.
+* **Direct Dealer Connect:** Call local dealers directly through the platform.
+
+### 🧑‍🔬 Expert Agronomist Panel (विशेषज्ञ परामर्श)
+* **Human-in-the-Loop:** When AI isn't enough, easily book a call or farm visit with certified agronomists.
+* **Live Chat & Call:** Seamless communication channels to share farm reports and get personalized guidance.
+
+### 🌦️ Dynamic Weather Tracker & Task Planner
+* **Hyper-Local Forecasts:** Integrated with OpenWeather to deliver precise 5-day temperature and rainfall predictions.
+* **"What to do today?":** Instead of just showing weather, Khet Saathi tells you what it means: *"Rain expected at 2 PM, do not spray pesticides today."*
+
+### 📋 Government Schemes Portal (सरकारी योजनाएं)
+* **Centralized Dashboard:** Easily check eligibility and track application statuses for PM-KISAN, PMFBY, and KCC (Kisan Credit Card).
+
+---
+
+## 🛠️ Technology Architecture
+
+Khet Saathi uses a highly scalable and decoupled architecture:
+
+* **Frontend:** React.js powered by Vite, utilizing Tailwind CSS for a premium Glassmorphic, mobile-first UI. Integrated with Recharts for data visualization and Lucide for intuitive iconography.
+* **Backend Engine:** Python, FastAPI, and Uvicorn for asynchronous requests and high-speed inferences.
+* **Artificial Intelligence:** Google Gemini 2.5 Flash for deep reasoning, automated advisory, and natural language processing.
+* **Data Sources:** 
+  * `Data.gov.in (AGMARKNET)` for Live Mandi Prices.
+  * `OpenWeather API` for real-time and forecasted climatic data.
+* **Version Control & CI/CD:** Maintained on GitHub under `TIC-AGRINOVA`.
+
+---
+
+## ⚙️ Local Development Setup
+
+To run Khet Saathi locally on your machine, follow these steps:
 
 ### Prerequisites
-* Node.js (v16+)
-* Python (3.9+)
+* **Node.js** (v18+)
+* **Python** (3.9+)
 
-### 1. Backend Setup (FastAPI)
-Navigate to the Python backend directory, install requirements and run the FastAPI server:
+### Installation
+
+**1. Clone the Repository:**
+```bash
+git clone https://github.com/khushipal-01/TIC-AGRINOVA.git
+cd TIC-AGRINOVA
+```
+
+**2. Setup Backend (FastAPI):**
 ```bash
 cd backend_python
 pip install -r requirements.txt
 
-# Create a securely configured .env file inside this folder with your actual keys
-# GEMINI_API_KEY="..."
-# AGMARKNET_API_KEY="..."
-# OPENWEATHER_API_KEY="..."
-
-uvicorn main:app --reload
+# Create a .env file locally with your API keys:
+# GEMINI_API_KEY="your_key"
+# AGMARKNET_API_KEY="your_key"
+# OPENWEATHER_API_KEY="your_key"
 ```
 
-### 2. Frontend Setup (React)
-Open a new terminal window, install npm dependencies, and start the Vite dev server:
+**3. Setup Frontend (React):**
 ```bash
-# In the root KhetSaathi directory
+# Return to the root directory
+cd ..
 npm install
-npm run dev
 ```
 
-## 📁 Core Directory Structure
+**4. Run the Full Stack:**
+Khet Saathi comes with a concurrent startup script to boot both the frontend and backend simultaneously:
+```bash
+npm run start:all
 ```
-khet-sathi/
-├── src/                        # React Frontend Source
-│   ├── components/             # Reusable UI (Navbar, Sidebar, Widgets)
-│   ├── context/                # Multi-language translation & App State logic
-│   └── screens/                # Main feature interfaces (Dashboard, Mandi, Voice, Agronomist)
-│
-├── backend_python/             # FastAPI Backend Service
-│   ├── services/               # AI (Gemini), Mandi (Agmarknet), Weather service classes
-│   ├── config.py               # Secure Environment Configuration Loader
-│   └── main.py                 # Core API Endpoints & Routes setup
-│
-└── package.json                # Project dependencies and configurations
-```
+* **Frontend:** http://localhost:5173
+* **Backend Docs:** http://localhost:8000/docs
 
-## 🔒 Security Best Practices
-- Strict environment variables setup without hardcoded API keys in logic.
-- Built-in GitHub Action Push Protections verified.
-- Excluded auto-generated TTS audio `.mp3` files from version history for project cleanliness.
+---
 
-## 👨‍💻 Developed For
-Built with ❤️ to revolutionize grassroots agriculture monitoring and empower our *"Annadatas"* with modern digital crop intelligence.
+## 🤝 Open Innovation & Contribution
+
+Khet Saathi is built with the spirit of collaborative innovation to revolutionize grassroots agriculture.
+Contributions, issues, and feature requests are highly welcome. 
+
+**Developed proudly for the Indian Farmer ("Annadata").**

@@ -50,7 +50,7 @@ const MandiScreen = () => {
       <div className="flex flex-col h-full bg-[#F5F5EE] dark:bg-[#030712] min-h-screen transition-colors">
         <Navbar title="मंडी भाव" />
         <div className="flex-1 flex justify-center items-center">
-          <p className="text-gray-500 font-bold animate-pulse">मंडी भाव लोड हो रहे हैं...</p>
+          <p className="text-gray-500 font-bold animate-pulse">{t('mandi_loading')}</p>
         </div>
       </div>
     );
@@ -76,7 +76,7 @@ const MandiScreen = () => {
              type="text" 
              value={searchQuery}
              onChange={(e) => setSearchQuery(e.target.value)}
-             placeholder={language === 'en' ? "Search real-time crops (e.g. Wheat, Onion)..." : "फसल खोजें (जैसे: गेहूँ, प्याज)..."} 
+             placeholder={t('search_crop_placeholder')} 
              className="w-full bg-white dark:bg-gray-800 border-2 border-white/50 dark:border-gray-700 rounded-3xl py-3.5 pl-11 pr-24 shadow-sm outline-none transition-all placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-gray-100 font-bold focus:shadow-[0_0_20px_rgba(168,85,247,0.2)] focus:border-purple-400 dark:focus:border-purple-500 backdrop-blur-md"
            />
            <button 
@@ -84,7 +84,7 @@ const MandiScreen = () => {
              disabled={isSearching}
              className="absolute inset-y-1.5 right-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold px-4 rounded-full text-sm shadow-md hover:shadow-lg disabled:opacity-70 transition-all hover:scale-105"
            >
-             {isSearching ? <span className="animate-pulse">...</span> : (language === 'hi' ? 'खोजें' : 'Search')}
+             {isSearching ? <span className="animate-pulse">...</span> : t('search_btn')}
            </button>
         </form>
 
@@ -94,10 +94,10 @@ const MandiScreen = () => {
            <Brain size={32} className="text-purple-200 shrink-0 animate-pulse mt-1" />
            <div>
              <h3 className="font-black text-lg flex items-center gap-2 mb-1">
-               <Cloudy size={18}/> मौसम + मंडी AI सलाह
+               <Cloudy size={18}/> {t('ai_advice_title')}
              </h3>
              <p className="font-bold text-sm leading-tight text-purple-50">
-               "कल बारिश आएगी + दाम हाई हैं → <span className="text-yellow-300 font-black text-base drop-shadow-md">आज ही बेच दें! ✅</span>"
+               {t('ai_advice_desc').split('→')[0]} → <span className="text-yellow-300 font-black text-base drop-shadow-md">{t('ai_advice_desc').split('→')[1]}</span>
              </p>
            </div>
         </div>
@@ -114,16 +114,16 @@ const MandiScreen = () => {
           </div>
           <div className="flex items-end gap-2 mb-4">
             <h2 className="text-4xl font-black text-[#1C2B1A] dark:text-gray-100 tracking-tight">₹{mainCommodity.price}</h2>
-            <span className="text-gray-400 font-medium mb-1">/ क्विंटल</span>
+            <span className="text-gray-400 font-medium mb-1">{t('per_quintal')}</span>
           </div>
           
           <div className="grid grid-cols-2 gap-2 text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 bg-gray-50 dark:bg-gray-900/50 p-3 rounded-xl border border-gray-100 dark:border-gray-700">
              <div className="flex flex-col">
-                <span>Arrival Quality</span>
+                <span>{t('arrival_quality')}</span>
                 <span className="font-bold text-gray-800 dark:text-gray-200">{mainCommodity.quality}</span>
              </div>
              <div className="flex flex-col">
-                <span>Volume Traded</span>
+                <span>{t('volume_traded')}</span>
                 <span className="font-bold text-gray-800 dark:text-gray-200">{mainCommodity.volume}</span>
              </div>
           </div>
@@ -131,28 +131,28 @@ const MandiScreen = () => {
           {/* Enhanced AI Recommendation Chips */}
           <div className="space-y-2 mt-4 text-sm font-bold">
             <div className={`bg-${mainCommodity.trend.startsWith('+') ? 'emerald' : 'red'}-50 dark:bg-${mainCommodity.trend.startsWith('+') ? 'emerald' : 'red'}-900/20 text-${mainCommodity.trend.startsWith('+') ? 'emerald' : 'red'}-700 dark:text-${mainCommodity.trend.startsWith('+') ? 'emerald' : 'red'}-400 p-2 rounded-lg flex items-center gap-2`}>
-               {mainCommodity.trend.startsWith('+') ? '📈 दाम बढ़ रहे हैं' : '📉 दाम गिर रहे हैं'}
+               {mainCommodity.trend.startsWith('+') ? t('price_up') : t('price_down')}
             </div>
             
             <div className="bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300 p-2 rounded-lg flex items-center gap-2">
-               <Sparkles size={16} /> 3 दिन का डेटा: आज बेचना बेस्ट है ✅
+               <Sparkles size={16} /> {t('data_3_days')}
             </div>
 
             <div className="bg-orange-50 dark:bg-orange-900/20 text-orange-800 dark:text-orange-300 p-2 text-xs rounded-lg flex justify-between items-center border border-orange-100 dark:border-orange-800/50">
-               <div className="flex items-center gap-1"><MapPin size={14}/> यहाँ: ₹{mainCommodity.price}</div>
-               <div className="flex items-center gap-1 font-black text-orange-600 dark:text-orange-400">दूरी मंडी: ₹{mainCommodity.price + 420}</div>
+               <div className="flex items-center gap-1"><MapPin size={14}/> {t('here')}: ₹{mainCommodity.price}</div>
+               <div className="flex items-center gap-1 font-black text-orange-600 dark:text-orange-400">{t('dist_mandi')}: ₹{mainCommodity.price + 420}</div>
             </div>
-            <p className="text-[10px] text-orange-600/80 dark:text-orange-400/80 mt-1 pl-1 font-bold tracking-wide">👉 दूरी मंडी में बेचना ज़्यादा फायदेमंद 💰</p>
+            <p className="text-[10px] text-orange-600/80 dark:text-orange-400/80 mt-1 pl-1 font-bold tracking-wide">{t('dist_mandi_profit')}</p>
           </div>
 
           <div className="text-right text-[10px] text-gray-400 dark:text-gray-500 mt-2 font-medium">
-             अपडेट: {lastUpdated}
+             {t('updated_time')} {lastUpdated}
           </div>
         </div>
 
         {/* 7-Day Trend Chart (Recharts) */}
         <div className="glass rounded-2xl p-4 shadow-md border border-white/30 dark:border-white/10 mb-6 transition-colors hover-lift">
-          <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 mb-4">पिछले 7 दिन का भाव</h3>
+          <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 mb-4">{t('past_7_days')}</h3>
           <div className="h-40 w-full mt-2">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
@@ -184,12 +184,12 @@ const MandiScreen = () => {
           <div className="flex gap-3 items-end">
             <div className="flex-1">
               <label className="text-xs font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1.5 mb-2 uppercase tracking-wide">
-                <Calculator size={16} className="text-blue-500" /> मुनाफा कैलकुलेटर (Kg)
+                <Calculator size={16} className="text-blue-500" /> {t('profit_calc')}
               </label>
               <div className="bg-white/60 dark:bg-gray-900/60 border border-white/80 dark:border-gray-700/80 rounded-xl px-3 py-2 flex items-center transition-all focus-within:ring-2 ring-blue-500/30 shadow-inner">
                 <input 
                   type="number" 
-                  placeholder="मात्रा (Kg)..." 
+                  placeholder={t('quantity_placeholder')} 
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
                   className="bg-transparent w-full outline-none font-black text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 text-lg"
@@ -197,22 +197,22 @@ const MandiScreen = () => {
               </div>
             </div>
             <div className="bg-gradient-to-br from-emerald-400 to-emerald-600 text-white px-4 py-2.5 rounded-xl flex flex-col justify-center items-center font-black shadow-lg min-w-[130px] border border-emerald-300/50">
-               <span className="text-[11px] uppercase font-bold text-emerald-100 drop-shadow-sm opacity-90 leading-tight mb-0.5">अनुमानित आय</span>
+               <span className="text-[11px] uppercase font-bold text-emerald-100 drop-shadow-sm opacity-90 leading-tight mb-0.5">{t('est_income')}</span>
                <span className="text-xl leading-none drop-shadow-md">₹{profit}</span>
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between text-xs text-gray-600 dark:text-gray-400 bg-white/40 dark:bg-gray-900/40 p-2.5 px-3 rounded-lg border border-white/50 dark:border-gray-700/50 shadow-sm backdrop-blur-sm">
              <span className="font-bold flex items-center gap-1.5">
-               <Sparkles size={14} className="text-yellow-500"/> आज दाम हाई हैं → अलर्ट ऑन
+               <Sparkles size={14} className="text-yellow-500"/> {t('alert_on')}
              </span>
              <button className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-black hover:underline px-2.5 py-1.5 bg-blue-100/50 dark:bg-blue-900/40 rounded-md transition-colors">
-               <Bell size={14}/> स्मार्ट अलर्ट
+               <Bell size={14}/> {t('smart_alert')}
              </button>
           </div>
         </div>
 
         {/* Mandi List */}
-        <h3 className="font-bold text-[#1C2B1A] dark:text-gray-100 mb-3 px-1">{marketData?.market} के सभी भाव</h3>
+        <h3 className="font-bold text-[#1C2B1A] dark:text-gray-100 mb-3 px-1">{marketData?.market} {t('all_prices_for')}</h3>
         <div className="space-y-3 mb-6">
           {marketData?.commodities?.map((commodity, index) => {
             const isBest = index === 0;

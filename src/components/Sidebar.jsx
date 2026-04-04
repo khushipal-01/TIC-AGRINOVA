@@ -10,6 +10,7 @@ const Sidebar = () => {
   const navItems = [
     { label: t('dashboard'), path: '/dashboard' },
     { label: t('voice_assistant'), path: '/voice' },
+    { label: t('crop_advisor'), path: '/crop-recommend' },
     { label: t('crop_disease'), path: '/disease' },
     { label: t('agronomist_panel'), path: '/agronomist' },
     { label: t('mandi_prices'), path: '/mandi' },
