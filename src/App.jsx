@@ -10,6 +10,7 @@ import AgronomistScreen from './screens/AgronomistScreen';
 import MandiScreen from './screens/MandiScreen';
 import SchemesScreen from './screens/SchemesScreen';
 import ProfileScreen from './screens/ProfileScreen';
+import StoreScreen from './screens/StoreScreen';
 import BottomNav from './components/BottomNav';
 import Sidebar from './components/Sidebar';
 import TopHeader from './components/TopHeader';
@@ -48,6 +49,7 @@ function App() {
               <Route path="/mandi" element={<AppLayout><MandiScreen /></AppLayout>} />
               <Route path="/schemes" element={<AppLayout><SchemesScreen /></AppLayout>} />
               <Route path="/profile" element={<AppLayout><ProfileScreen /></AppLayout>} />
+              <Route path="/store" element={<AppLayout><StoreScreen /></AppLayout>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>

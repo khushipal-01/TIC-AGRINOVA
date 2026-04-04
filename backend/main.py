@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.routes import revenue
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -26,3 +27,5 @@ def read_root():
 # app.include_router(disease_detection.router, prefix="/api/disease", tags=["Disease"])
 # app.include_router(weather.router, prefix="/api/weather", tags=["Weather"])
 # app.include_router(agronomist.router, prefix="/api/agronomist", tags=["Agronomist"])
+
+app.include_router(revenue.router, prefix="/api/revenue", tags=["Revenue"])

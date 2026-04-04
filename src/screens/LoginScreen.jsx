@@ -397,7 +397,7 @@ const LoginScreen = () => {
         )}
       </div>
 
-      <div className="absolute bottom-6 flex items-center justify-center gap-2 text-white/70 text-xs font-bold uppercase tracking-widest drop-shadow-md z-10">
+      <div className="relative mt-8 pb-4 flex items-center justify-center gap-2 text-white/70 text-xs font-bold uppercase tracking-widest drop-shadow-md z-10 w-full">
         <Leaf size={14} />
         <span>Made for Indian Farmers</span>
       </div>

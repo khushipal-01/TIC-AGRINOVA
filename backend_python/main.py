@@ -30,6 +30,11 @@ try:
 except ImportError:
     pass
 
+try:
+    from revenue import router as revenue_router
+except ImportError:
+    pass
+
 app = FastAPI(title="KhetSaathi & Agriculture AI Backend", version="2.0.0")
 
 app.add_middleware(
@@ -364,5 +369,13 @@ if os.path.isdir(dist_dir):
         return FileResponse(os.path.join(dist_dir, "index.html"))
 
 if __name__ == "__main__":
+    # ----------------------------------------------------
+    # 6. REVENUE / PRODUCT FLOW
+    # ----------------------------------------------------
+    try:
+        app.include_router(revenue_router, prefix="/api/revenue", tags=["Revenue"])
+    except NameError:
+        pass
+
     import uvicorn
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

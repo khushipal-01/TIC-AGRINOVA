@@ -68,24 +68,29 @@ const ProfileScreen = () => {
       <Navbar title={t('profile')} />
 
       {/* Tabs Menu (Frosted Glass Pill Container) */}
-      <div className="px-4 pt-3 pb-1 z-20">
-        <div className="glass-dark bg-white/50 dark:bg-gray-800/50 rounded-2xl p-1 flex justify-between shadow-md border border-white/40 dark:border-white/10 backdrop-blur-xl">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex flex-col items-center flex-1 py-2 rounded-xl transition-all duration-300 ${
-                activeTab === tab.id 
-                  ? 'bg-gradient-to-br from-[#1A6B3C] to-emerald-700 text-white shadow-md scale-95' 
-                  : 'bg-transparent text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5'
-              }`}
-            >
-               <div className="mb-0.5">{tab.icon}</div>
-               <span className={`text-[10px] font-medium tracking-wide ${activeTab === tab.id ? 'font-black' : ''}`}>
-                 {tab.label}
-               </span>
-            </button>
-          ))}
+      <div className="px-4 pt-4 pb-2 z-20">
+        <div className="bg-white/70 dark:bg-gray-900/70 backdrop-blur-2xl rounded-[20px] p-1.5 flex gap-1.5 overflow-x-auto hide-scrollbar shadow-sm border border-gray-100/50 dark:border-gray-800/50">
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-[14px] transition-all duration-300 ease-out min-w-max ${
+                  isActive 
+                    ? 'bg-[#1A6B3C] text-white shadow-[0_8px_16px_-4px_rgba(26,107,60,0.4)] transform scale-[1.02]' 
+                    : 'bg-transparent text-gray-500 hover:bg-green-50/50 hover:text-green-700 dark:text-gray-400 dark:hover:bg-gray-800/50'
+                }`}
+              >
+                 <div className={`transition-transform duration-300 ${isActive ? 'scale-110' : 'opacity-80'}`}>
+                   {tab.icon}
+                 </div>
+                 <span className={`text-[13px] tracking-wide ${isActive ? 'font-black' : 'font-bold opacity-90'}`}>
+                   {tab.label}
+                 </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

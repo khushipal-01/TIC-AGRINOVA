@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import { 
   CloudSun, Sun, MapPin, ThermometerSun, Calendar, AlertTriangle, Info,
-  Leaf, Mic, QrCode, TrendingUp, BellRing, ChevronRight, CheckCircle2, Factory, FileText, Droplets, Users, Activity
+  Leaf, Mic, QrCode, TrendingUp, BellRing, ChevronRight, CheckCircle2, Factory, FileText, Droplets, Users, Activity, ShoppingCart
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
@@ -299,16 +299,28 @@ const DashboardScreen = () => {
             <FileText className="absolute -right-6 -bottom-6 text-orange-200 dark:text-orange-500/20 opacity-50" size={120} />
             
             <div className="relative z-10 w-full sm:w-auto text-left">
-              <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">{t('schemes_tag')}</span>
-              <h3 className="text-xl md:text-2xl font-black text-orange-900 dark:text-orange-300 mb-1">{t('schemes_title')}</h3>
-              <p className="text-orange-800 dark:text-orange-400 text-sm font-medium pr-10 md:pr-0">{t('schemes_desc')}</p>
+              <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">{t('schemes_tag') || 'Sarkari Yojna'}</span>
+              <h3 className="text-xl md:text-2xl font-black text-orange-900 dark:text-orange-300 mb-1">{t('schemes_title') || 'योजनाएं'}</h3>
+              <p className="text-orange-800 dark:text-orange-400 text-sm font-medium pr-10 md:pr-0">{t('schemes_desc') || 'किसानों के लिए सरकारी योजनाएं'}</p>
             </div>
             
             <button className="relative z-10 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-colors w-full sm:w-auto justify-center flex-shrink-0 shadow-md">
-               {t('check_now')} <ChevronRight size={18} />
+               {t('check_now') || 'चेक करें'} <ChevronRight size={18} />
             </button>
           </div>
 
+          {/* New Store / Bazaar Section */}
+          <div className="bg-gradient-to-r from-emerald-100 dark:from-emerald-900/40 to-green-50 dark:to-green-900/10 border-l-4 border-[#1A6B3C] rounded-2xl p-5 shadow-sm relative overflow-hidden flex flex-col sm:flex-row justify-between items-center gap-4 cursor-pointer hover:shadow-md transition-all mt-4" onClick={() => navigate('/store')}>
+            <ShoppingCart className="absolute -right-6 -bottom-6 text-emerald-200 dark:text-emerald-500/20 opacity-50" size={120} />
+            <div className="relative z-10 w-full sm:w-auto text-left">
+              <span className="bg-[#1A6B3C] text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">Product Store</span>
+              <h3 className="text-xl md:text-2xl font-black text-emerald-900 dark:text-emerald-300 mb-1">KhetSaathi Bazaar</h3>
+              <p className="text-emerald-800 dark:text-emerald-400 text-sm font-medium pr-10 md:pr-0">Buy certified products directly from top agricultural brands.</p>
+            </div>
+            <button className="relative z-10 bg-[#1A6B3C] hover:bg-[#15532d] text-white font-bold py-3 px-6 rounded-xl flex items-center gap-2 transition-colors w-full sm:w-auto justify-center flex-shrink-0 shadow-md">
+               Visit Bazaar <ChevronRight size={18} />
+            </button>
+          </div>
           {/* Dynamic Feed (Alerts & Tasks) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
             
