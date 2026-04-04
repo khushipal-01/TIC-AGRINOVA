@@ -9,7 +9,7 @@ This platform moves beyond simple data display, functioning as an intelligent "A
 
 ## 🌍 Live Production Links
 
-* **Frontend (Vercel):** [https://tic-agrinova-79q2a4mcv-khushi-pals-projects-13512332.vercel.app](https://tic-agrinova-79q2a4mcv-khushi-pals-projects-13512332.vercel.app)
+* **Frontend (Vercel):** [tic-agrinova.vercel.app)
 * **Backend API (Render):** [https://khet-sathi.onrender.com/docs](https://khet-sathi.onrender.com/docs)
 * **Render Service ID:** `srv-d78lerua2pns73dlj6ig`
 
